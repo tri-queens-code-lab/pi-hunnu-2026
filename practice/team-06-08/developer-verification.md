@@ -44,4 +44,22 @@ node practice/team-06-08/dev/verify-cli.mjs
 
 ## 尚需独立完成的验证
 
-胡嘉豪负责把独立测试纳入仓库测试框架，并运行至少一个相关用例后评审实现 PR；还应增加写入失败、只含图片/工具的分支等补充测试。谭同学负责从新检出目录复验已合并的固定交付版本，并保留真实截图。这些结果完成后各自由本人署名提交，不计入本次开发者13项自测。
+胡嘉豪已在准备提交 `34caf4a96a6e69f2bd1af89eab84f205181e7e5a` 中完成12项独立测试（包含写入失败、纯图片/工具、真实分支切换），并留下[实现 PR 交叉评审](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/6#pullrequestreview-6165545674)。苏可读取其原始测试文件，在相同包目录临时复跑，12项通过、0项失败，随后移除临时副本，未将其代码以苏可名义提交。正式测试文件仍由胡嘉豪通过自己的 PR 交付，谭同学复核。
+
+谭同学负责从新检出目录复验已合并的固定交付版本，并保留真实截图。这些结果各自由本人署名提交，不计入开发者13项自测。
+
+## 固定课程构建数据
+
+实现 PR 首轮 CI 的在线模型目录移除了课程源码仍引用的模型，导致类型检查和原有测试失败。胡嘉豪另记录了其环境中实现分支与 main 基线逐行相同的37条 TypeScript 诊断；该历史日志保留，不将其描述为通过。
+
+为使新目录和 CI 可复现，`dev/restore-course-models.mjs` 固定使用 [Pi 1.5.2 官方发布源包](https://github.com/earendil-works/pi/releases/download/v1.5.2/pi-1.5.2-source.tar.gz)，校验官方发布元数据对应的 SHA-256：
+
+```text
+da14b72e5d674959b64fc541e4a9241ac9fcdfa243431479119d3edb598b2231
+```
+
+校验通过后只提取 `packages/ai/src/providers/data` 的 JSON，并运行仓库自带数据校验。生成数据保持忽略，不提交到 Git；功能实现与既有测试断言未为此修改。随后使用 `npm run build:offline`，避免在线生成器再次替换固定输入。下载失败或校验不符立即报错，不回退到变化的在线数据。已有经校验源包时可将本地路径作为脚本参数传入。
+
+CI 同时从官方仓库获取与当前课程版本对应的 `v1.5.2` 标签，继续检查已发布 changelog；课程 fork 本身没有发布标签，不能取空标签或随上游最新版本漂移。
+
+2026年12月3日使用该官方快照重新验证：数据校验、`npm run check`、`npm run build:offline` 均退出0；构建11个包，CLI bundle 为84文件、约9.3 MiB。真实 CLI 的13项正常/边界/回归检查再次全部通过；`agent-session-concurrent.test.ts`、`agent-session-auto-compaction-queue.test.ts`、`extensions-discovery.test.ts`、`export-html-cjk.test.ts` 共4文件46项通过。以上为本机复验，远端 CI 的结果须以 PR 检查记录为准。
