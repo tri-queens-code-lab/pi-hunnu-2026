@@ -39,7 +39,7 @@
     },
     {
       "type": "extension_ui_request",
-      "id": "fa9218d4-ab3d-4619-a3d3-6c26fa287d71",
+      "id": "0598f490-5f26-486d-b515-51a1702e73b7",
       "method": "notify",
       "message": "handoff requires interactive mode",
       "notifyType": "error"

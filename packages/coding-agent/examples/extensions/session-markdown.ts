@@ -23,13 +23,12 @@ export function renderSessionMarkdown(entries: SessionEntry[]): string | undefin
 		sections.push(`## ${sections.length + 1}. ${label}\n\n${text}`);
 	}
 	if (sections.length === 0) return undefined;
-	return [
+	return `${[
 		"# Pi 会话交接记录",
 		"范围：当前分支中保存在本地的用户与助手文本，按原始顺序导出。",
 		"工具参数与结果、思考内容、图片及其他会话分支不在导出范围内；这不是可恢复的会话备份。分享前请自行检查对话文本中的私人信息。",
 		...sections,
-		"",
-	].join("\n\n");
+	].join("\n\n")}\n`;
 }
 
 /** Register /export-md; writes one new .md file in the current working directory. */

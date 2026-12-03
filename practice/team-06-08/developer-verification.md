@@ -36,6 +36,12 @@ node practice/team-06-08/dev/verify-cli.mjs
 
 以上13项均通过。机器可读摘要位于 [开发自测摘要](evidence/developer/summary.json)，真实 RPC 事件位于同目录的 `baseline-rpc.json`、`existing-handoff-rpc.json`、`modified-rpc.json`、`empty-rpc.json`，示例 Markdown 为 [交接记录](evidence/developer/sample-export.md)。路径在公开日志中以 `<repo>`、`<run>` 替换；测试标识都来自人工构造样例。
 
+## 仓库完整测试入口的限制
+
+另外单独运行了与本次改动相关的 `extensions-discovery.test.ts` 和 `export-html-cjk.test.ts`，2个文件、33项测试通过，退出码0。
+
+额外运行 `bash ./test.sh`，脚本测试共66项，其中64项通过、2项失败，因而入口未继续执行后续工作区测试。`scripts/local-package-install.test.mjs` 使用 `spawnSync npm` 在本机 Windows 返回 `ENOENT`；`scripts/preview-packages.test.mjs` 调用 Git Bash 的 tar 时把 `C:` 视为远程地址，返回 `Cannot connect to C`。这两个脚本与基线一致，本次没有改动。完整测试入口没有全过，不能用13项功能自测代替该结论。
+
 ## 尚需独立完成的验证
 
 胡嘉豪负责把独立测试纳入仓库测试框架，并运行至少一个相关用例后评审实现 PR；还应增加写入失败、只含图片/工具的分支等补充测试。谭同学负责从新检出目录复验已合并的固定交付版本，并保留真实截图。这些结果完成后各自由本人署名提交，不计入本次开发者13项自测。

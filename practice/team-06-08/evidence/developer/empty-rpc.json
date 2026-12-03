@@ -18,7 +18,7 @@
   "events": [
     {
       "type": "extension_ui_request",
-      "id": "6956bb1b-76dc-49fa-9cf6-586ce4216e56",
+      "id": "d94e1a2c-3b13-4fcb-8241-7da881d54d76",
       "method": "notify",
       "message": "当前分支没有可导出的用户或助手文本；未创建文件。",
       "notifyType": "warning"

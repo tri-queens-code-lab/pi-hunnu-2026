@@ -174,7 +174,7 @@
     },
     {
       "type": "extension_ui_request",
-      "id": "580adc4e-42b7-411e-bc62-6a56be81af07",
+      "id": "20843e85-d4fb-44a8-9c73-5d8cdeded655",
       "method": "notify",
       "message": "已导出 Markdown：交接记录.md。分享前请检查文本中的私人信息。",
       "notifyType": "info"
@@ -190,7 +190,7 @@
     },
     {
       "type": "extension_ui_request",
-      "id": "4c0be3d3-fe68-4731-af4d-0c35adac7a10",
+      "id": "ce22c67d-5a6d-4f78-8979-60fe5695d38d",
       "method": "notify",
       "message": "文件已存在：交接记录.md；未覆盖，请换一个文件名。",
       "notifyType": "warning"
@@ -206,7 +206,7 @@
     },
     {
       "type": "extension_ui_request",
-      "id": "5e47447c-87d7-4b94-bcbd-b4354411ee39",
+      "id": "68869b01-782c-494f-bc7c-e122f781d1a3",
       "method": "notify",
       "message": "请填写当前目录内的 .md 文件名（不含路径，最长 100 字符）。",
       "notifyType": "error"
@@ -222,7 +222,7 @@
     },
     {
       "type": "extension_ui_request",
-      "id": "3c7388e9-192c-4161-979e-04b2f9d47bb0",
+      "id": "5cf6d985-3e5f-4681-8c0e-253dc414ba44",
       "method": "notify",
       "message": "请填写当前目录内的 .md 文件名（不含路径，最长 100 字符）。",
       "notifyType": "error"
@@ -238,7 +238,7 @@
     },
     {
       "type": "extension_ui_request",
-      "id": "17cf5ab4-086c-4df5-b8e2-9fa2e31f33c8",
+      "id": "bbae7767-8c10-4d66-bf34-4fecb463ec4a",
       "method": "notify",
       "message": "请填写当前目录内的 .md 文件名（不含路径，最长 100 字符）。",
       "notifyType": "error"
@@ -254,7 +254,7 @@
     },
     {
       "type": "extension_ui_request",
-      "id": "e3d782ea-1d12-423d-a53a-7f5e4ae5963c",
+      "id": "1be7c5a8-9ea2-494e-b0b2-255a045208a8",
       "method": "notify",
       "message": "已导出 Markdown：含 空格.md。分享前请检查文本中的私人信息。",
       "notifyType": "info"
@@ -270,7 +270,7 @@
     },
     {
       "type": "extension_ui_request",
-      "id": "b78570ab-6045-4ff5-97f9-fb98e34278a4",
+      "id": "66bde2ac-45f1-4df4-8329-d75afaedd326",
       "method": "notify",
       "message": "已导出 Markdown：pi-session-group9-markdown-demo.md。分享前请检查文本中的私人信息。",
       "notifyType": "info"
