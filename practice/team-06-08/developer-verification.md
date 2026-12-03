@@ -71,3 +71,5 @@ CI 同时从官方仓库获取与当前课程版本对应的 `v1.5.2` 标签，�
 第一版课程缓存包的本机验证：匿名下载后 SHA-256 一致；空目录解包得到43个 provider 文件与 manifest；恢复脚本及数据校验退出0；`npm run check`、`npm run build:offline` 退出0；重新构建后的真实 CLI 13项检查全部通过。本机 Node 直接下载曾遇到 `ECONNRESET`，使用同一公开原包的本地路径可恢复；未关闭证书校验或降低校验要求。
 
 第二版组合输入通过数据校验与 `npm run check`（退出0）；原样运行三个发生过目录差异的测试文件（上述两个文件及 `together-models.test.ts`），共3文件172项通过。另单独复跑 Chord 的 `test/remote/consumer.test.ts`，1文件98项通过，未修改其代码或断言。最终完整CI结果见实现PR当前检查。
+
+第二版完整 CI 中，构建、coding-agent、durable、其他工作区和MCP五项任务通过。Chord 在原始并发下分别出现 SQLite 计时锚点和真实解压流事件到达的波动；同一提交重跑仍出现后者。本机分别单跑相关文件98项、28项均通过。CI 因此将 Chord 的文件 worker 数固定为1，减少共享 runner 的资源竞争，全部文件和原断言继续执行；没有添加自动重试或排除失败用例。最终结果仍以PR当前检查为准。

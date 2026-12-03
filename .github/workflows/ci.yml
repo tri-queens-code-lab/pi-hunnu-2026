@@ -111,6 +111,12 @@ jobs:
         env:
           SUITE: ${{ matrix.name }}
         run: |
+          # Chord's real compression-stream/event-loop cases compete for the small shared runner.
+          # Run every file with one worker; no assertions, files or cases are filtered out.
+          if [ "$SUITE" = chord ]; then
+            npm run test --workspace packages/chord -- --maxWorkers=1
+            exit 0
+          fi
           if [ "$SUITE" != other ]; then
             npm run test --workspace "packages/$SUITE"
             exit 0
