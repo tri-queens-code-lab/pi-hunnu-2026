@@ -9,7 +9,7 @@
 - 准备课程基线与改版两个独立目录，使用同一个无隐私样例。
 - 提前清理演示目录中的 `交接记录.md`、`empty.md` 和 `regression.html`，避免旧文件干扰。
 - 打开需求 [Issue #1](https://github.com/tri-queens-code-lab/pi-hunnu-2026/issues/1)、任务 [Issue #5](https://github.com/tri-queens-code-lab/pi-hunnu-2026/issues/5)、实现 [PR #6](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/6) 及[第9组公开看板](https://github.com/orgs/tri-queens-code-lab/projects/1)。
-- 准备本人文档 PR、胡嘉豪测试 PR及本人评审链接；未完成的记录不提前写成“通过”。
+- 准备本人[文档 PR #7](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/7)、胡嘉豪[测试 PR #8](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/8)及本人评审链接；未完成的记录不提前写成“通过”。
 
 ## 演示时间线
 
@@ -49,6 +49,8 @@ git switch demo
 ```
 ````
 
+其中“助手”回答仅用于说明演示格式，不要求 Pi 逐字生成。正式展示时应以两个目录中本次实际出现的会话原文为准，并核对导出文件与改版会话的用户、助手文本及顺序一致。
+
 在原版中展示：
 
 1. 命令列表中没有 `export-md`。
@@ -59,16 +61,25 @@ git switch demo
 
 ## 2. 改版正常效果
 
-先在 PowerShell 展示：
+先在 PowerShell 展示恢复、构建与检查结果。退出码必须紧跟对应命令保存；稍后运行 `git`、`node`、`npm` 版本命令后的 `$LASTEXITCODE` 不能证明构建成功：
 
 ```powershell
+npm ci --ignore-scripts
+$npmCiExit = $LASTEXITCODE
+node .\practice\team-06-08\dev\restore-course-models.mjs
+$restoreExit = $LASTEXITCODE
+npm run build:offline
+$buildExit = $LASTEXITCODE
+npm run check
+$checkExit = $LASTEXITCODE
+"npm ci=$npmCiExit restore=$restoreExit build:offline=$buildExit check=$checkExit"
+
 git rev-parse HEAD
 node --version
 npm --version
-$LASTEXITCODE
 ```
 
-完整提交号应与组长固定版本一致，构建退出码应为 `0`。随后启动本地编译产物并明确加载扩展：
+完整提交号应与组长固定版本一致，上面保存的四个退出码均应为 `0`。随后启动本地编译产物并明确加载扩展：
 
 ```powershell
 node .\packages\coding-agent\dist\cli.js --offline --approve -e .\packages\coding-agent\examples\extensions\session-markdown.ts
@@ -82,8 +93,12 @@ node .\packages\coding-agent\dist\cli.js --offline --approve -e .\packages\codin
 
 展示成功提示和实际 `交接记录.md`，逐项指出：
 
+```powershell
+Get-Content -LiteralPath '.\交接记录.md' -Raw -Encoding UTF8
+```
+
 - 用户与助手文本按当前分支原顺序编号；
-- 中文、空行和代码围栏保留；
+- 中文、空行和代码围栏保留，并与本次实际会话原文核对；
 - 不包含工具参数、工具结果、思考、图片、系统消息或其他分支；
 - 命令不触发新的模型请求，也不改变会话。
 
@@ -138,8 +153,8 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\交接记录.md'
 2. [第9组公开看板](https://github.com/orgs/tri-queens-code-lab/projects/1)：展示需求及四条任务从 Todo、In Progress、In review 到 Done 的真实状态。
 3. [本人任务 #5](https://github.com/tri-queens-code-lab/pi-hunnu-2026/issues/5)：展示 `RUNNING.md`、新目录验收、截图和 `DEMO.md` 的责任边界。
 4. [实现 PR #6](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/6)：展示苏可的实现和开发自测，以及胡嘉豪对实现的独立评审。
-5. 胡嘉豪测试 PR：展示独立自动化测试；指出本人实际运行过的具体用例、输入、结果和评审意见。
-6. 本人文档 PR：展示苏可按运行步骤复核的记录。
+5. [胡嘉豪测试 PR #8](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/8)：展示独立自动化测试；指出本人实际运行过的具体用例、输入、结果和评审意见。
+6. [本人文档 PR #7](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/7)：展示苏可按运行步骤复核的记录。
 7. 本人固定版本验收 PR：展示新的检出目录、固定完整 SHA、真实截图及正常、边界、回归三类结论。
 
 讲解时明确三人分工：苏可负责需求、实现和集成；胡嘉豪负责独立测试及实现评审；谭灿英负责运行说明、新目录独立验收和演示说明。三人的报告和证据不混写。

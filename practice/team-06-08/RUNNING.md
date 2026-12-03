@@ -49,13 +49,15 @@ git switch --detach origin/feature/session-markdown-suke
 
 ## 3. 安装依赖
 
-在仓库根目录执行：
+在仓库根目录执行，并在命令结束后立即保存退出码：
 
 ```powershell
 npm ci --ignore-scripts
+$npmCiExit = $LASTEXITCODE
+"npm ci exit code: $npmCiExit"
 ```
 
-该命令按照锁文件重新安装依赖，不依赖其他开发目录中的缓存或 `node_modules`，同时不执行依赖生命周期脚本。安装完成后可确认课程包版本：
+预期 `$npmCiExit` 为 `0`。该命令按照锁文件重新安装依赖，不依赖其他开发目录中的缓存或 `node_modules`，同时不执行依赖生命周期脚本。安装完成后可确认课程包版本：
 
 ```powershell
 node -p "require('./packages/coding-agent/package.json').version"
@@ -69,31 +71,41 @@ node -p "require('./packages/coding-agent/package.json').version"
 
 ## 4. 从源码构建
 
-新检出目录默认使用完整构建：
+新检出目录使用课程固定模型数据恢复流程。四步都要执行，并在每一步结束后立即保存退出码；后续的版本查询或文件检查不能代替构建退出码：
 
 ```powershell
-npm run build
-$LASTEXITCODE
+npm ci --ignore-scripts
+$npmCiExit = $LASTEXITCODE
+"npm ci exit code: $npmCiExit"
+
+node .\practice\team-06-08\dev\restore-course-models.mjs
+$restoreExit = $LASTEXITCODE
+"restore exit code: $restoreExit"
+
+npm run build:offline
+$buildExit = $LASTEXITCODE
+"build:offline exit code: $buildExit"
+
+npm run check
+$checkExit = $LASTEXITCODE
+"check exit code: $checkExit"
+
 Test-Path -LiteralPath '.\packages\coding-agent\dist\cli.js'
 ```
 
-预期最后两项依次输出 `0` 和 `True`。`npm run build` 会刷新模型数据，因此需要访问相应模型目录服务。
+预期四个退出码均为 `0`，最后的文件检查输出 `True`。恢复脚本下载小组公开的 `course-model-data-c3cc-v2.tar.gz`，校验固定 SHA-256 后只提取模型 JSON；脚本不会执行下载内容。新目录不得跳过恢复步骤，也不得用其他开发目录的模型缓存冒充本次结果。
 
-`npm run build:offline` 只适用于当前检出目录已经有完整模型数据的情况。新目录不能因为其他电脑或其他开发目录曾经构建过，就直接假设离线数据存在。确实需要离线构建时，先执行：
-
-```powershell
-npm run check:model-data
-$LASTEXITCODE
-```
-
-只有模型数据检查退出码为 `0` 时，才执行：
+如果 Node 下载固定数据包时中断，在浏览器打开[课程模型数据发布页](https://github.com/tri-queens-code-lab/pi-hunnu-2026/releases/tag/course-model-data-c3cc-v2)，手动下载 `course-model-data-c3cc-v2.tar.gz`，然后把下载文件的完整路径传给同一个恢复脚本：
 
 ```powershell
-npm run build:offline
-$LASTEXITCODE
+node .\practice\team-06-08\dev\restore-course-models.mjs 'C:\Users\你的用户名\Downloads\course-model-data-c3cc-v2.tar.gz'
+$restoreExit = $LASTEXITCODE
+"restore exit code: $restoreExit"
 ```
 
-构建失败时不要只凭 `dist\cli.js` 旧文件存在就判定成功，应保留完整错误和非零退出码。
+脚本仍会核验同一个 SHA-256；只有 `$restoreExit` 为 `0` 才继续 `npm run build:offline`。下载失败、校验失败或构建失败时，应保留实际错误和非零退出码，不能只凭旧的 `dist\cli.js` 存在判定成功。
+
+`build:offline` 的含义是构建阶段不再实时刷新模型目录；它只适用于前一步已成功恢复并校验完整固定数据的当前检出目录。
 
 ## 5. 启动并加载扩展
 
@@ -121,7 +133,7 @@ git switch demo
 ```
 ````
 
-上面的“助手”文本是预期会话内容示例；实际操作时只输入两条用户问题，等待 Pi 分别回答。确认形成两轮用户与助手消息后输入：
+上面的“助手”文本仅用于说明期望格式，不是假定 Pi 必须逐字生成的答案。实际操作时只输入两条用户问题，等待 Pi 分别回答，并先记住或截图本次会话中真实出现的用户与助手原文。确认形成两轮用户与助手消息后输入：
 
 ```text
 /export-md 交接记录.md
@@ -137,10 +149,10 @@ git switch demo
 
 ```powershell
 Test-Path -LiteralPath '.\交接记录.md'
-Get-Content -LiteralPath '.\交接记录.md' -Raw
+Get-Content -LiteralPath '.\交接记录.md' -Raw -Encoding UTF8
 ```
 
-预期文件位于启动 Pi 时的当前目录，按顺序包含编号、`用户`/`助手`标题、两轮中文和代码围栏；不包含思考块、工具参数、工具结果、图片、系统消息或其他分支消息。导出不会调用模型，也不会改变当前会话。
+预期文件位于启动 Pi 时的当前目录，按顺序包含编号、`用户`/`助手`标题、两轮中文和代码围栏；导出的用户与助手内容必须与本次实际会话原文逐项核对，而不是与上面的示意回答强行比较。不应包含思考块、工具参数、工具结果、图片、系统消息或其他分支消息。导出不会调用模型，也不会改变当前会话。
 
 文件名含空格时使用成对引号：
 
@@ -207,7 +219,8 @@ $LASTEXITCODE
 | --- | --- |
 | `node` 或 `npm` 找不到 | 安装 Node.js `22.19.0` 或更高版本，重新打开 PowerShell 后再检查版本 |
 | `npm ci` 报网络或证书错误 | 检查 GitHub/npm 网络、代理和系统时间；不要复制其他人的 `node_modules` 代替安装 |
-| `npm run build` 在模型数据阶段失败 | 保留错误信息并检查网络；不要在模型数据不完整时改用 `build:offline` 冒充成功 |
+| 固定模型数据下载中断 | 从公开发布页手动下载 `course-model-data-c3cc-v2.tar.gz`，把完整路径传给恢复脚本；校验退出码为 `0` 后再构建 |
+| `build:offline` 或 `npm run check` 失败 | 保留错误和紧跟命令保存的非零退出码；重新核对固定数据恢复是否成功，不用旧 `dist` 文件冒充成功 |
 | `export-md` 不在命令列表 | 确认从仓库根目录启动，`-e` 路径完整，扩展文件存在，并且启动的是本次源码构建的 `dist\cli.js` |
 | Pi 能启动但不能生成回复 | 使用 `/login` 配置合法模型访问，或仅运行无模型验证脚本；不得把凭据写入仓库或截图 |
 | 空会话没有生成文件 | 这是预期行为；先形成至少一条可导出的用户或助手文本 |
