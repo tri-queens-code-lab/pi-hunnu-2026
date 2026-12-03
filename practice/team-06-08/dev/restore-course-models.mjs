@@ -1,4 +1,4 @@
-// Restore the official Pi 1.5.2 model snapshot without regenerating live catalogs.
+// Restore the group's verified course model data without regenerating live catalogs.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
@@ -8,8 +8,8 @@ import { fileURLToPath } from "node:url";
 
 const repo = fileURLToPath(new URL("../../../", import.meta.url));
 const version = "1.5.2";
-const expectedHash = "da14b72e5d674959b64fc541e4a9241ac9fcdfa243431479119d3edb598b2231";
-const url = `https://github.com/earendil-works/pi/releases/download/v${version}/pi-${version}-source.tar.gz`;
+const expectedHash = "ef613ea45a04bcfdc6362d671adb7581b5039219ff1372084c0df689e84f762f";
+const url = "https://github.com/tri-queens-code-lab/pi-hunnu-2026/releases/download/course-model-data-20261123/course-model-data-20261123.tar.gz";
 const packageJson = JSON.parse(await readFile(join(repo, "packages/ai/package.json"), "utf8"));
 if (packageJson.version !== version) throw new Error("Update the course snapshot pin before building another Pi version.");
 
@@ -17,7 +17,7 @@ let archive;
 if (process.argv[2]) {
 	archive = await readFile(resolve(process.argv[2]));
 } else {
-	console.log(`Downloading official Pi ${version} source snapshot: ${url}`);
+	console.log(`Downloading verified course model snapshot: ${url}`);
 	const response = await fetch(url);
 	if (!response.ok) throw new Error(`Snapshot download failed: HTTP ${response.status}`);
 	archive = Buffer.from(await response.arrayBuffer());
@@ -35,13 +35,13 @@ try {
 	execFileSync(
 		"tar",
 		[
-			"-xzf", "source.tar.gz", "--strip-components=6", "-C", dataDirectory,
-			`pi-${version}/packages/ai/src/providers/data`,
+			"-xzf", "source.tar.gz", "--strip-components=2", "-C", dataDirectory,
+			"course-model-data/providers",
 		],
 		{ cwd: temporaryDirectory, stdio: "inherit" },
 	);
 	execFileSync(process.execPath, ["packages/ai/scripts/check-model-data.ts"], { cwd: repo, stdio: "inherit" });
-	console.log(`Restored official Pi ${version} model data; archive SHA-256 ${actualHash}`);
+	console.log(`Restored course model data for Pi ${version}; archive SHA-256 ${actualHash}`);
 } finally {
 	// This directory is exclusively owned by the mkdtemp call above.
 	await rm(temporaryDirectory, { recursive: true, force: true });

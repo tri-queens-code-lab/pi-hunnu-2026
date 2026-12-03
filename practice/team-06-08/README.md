@@ -32,7 +32,7 @@
 
 ## 开发者启动说明
 
-新检出源码先安装依赖，再恢复与课程 Pi 1.5.2 对应的官方模型数据并构建，避免实时目录删除旧模型导致类型检查与原有测试失效：
+新检出源码先安装依赖，再恢复与课程 Pi 1.5.2 配套的固定模型数据并构建，避免实时目录删除旧模型导致类型检查与原有测试失效：
 
 ```powershell
 npm ci --ignore-scripts
@@ -41,7 +41,9 @@ npm run build:offline
 npm run check
 ```
 
-恢复脚本下载官方版本源包，校验固定 SHA-256 后仅提取模型 JSON；不执行下载的源码。来源、校验值和历史失败见[开发验证](developer-verification.md)。CI 使用相同流程，保留所有检查和测试。
+恢复脚本下载[小组公开的构建数据](https://github.com/tri-queens-code-lab/pi-hunnu-2026/releases/tag/course-model-data-20261123)，校验固定 SHA-256 后仅提取模型 JSON；不执行下载内容。数据来自原课程环境的生成缓存，来源、校验值和历史失败见[开发验证](developer-verification.md)。CI 使用相同流程，保留所有检查和测试。
+
+若本机 Node 下载遇到网络中断，可从上述公开页面下载 `course-model-data-20261123.tar.gz`，运行 `node practice/team-06-08/dev/restore-course-models.mjs "下载文件的完整路径"`，脚本仍会核验同一个 SHA-256；随后继续离线构建。
 
 在已按实践03安装依赖并构建的课程源码根目录运行：
 

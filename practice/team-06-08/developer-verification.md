@@ -52,14 +52,18 @@ node practice/team-06-08/dev/verify-cli.mjs
 
 实现 PR 首轮 CI 的在线模型目录移除了课程源码仍引用的模型，导致类型检查和原有测试失败。胡嘉豪另记录了其环境中实现分支与 main 基线逐行相同的37条 TypeScript 诊断；该历史日志保留，不将其描述为通过。
 
-为使新目录和 CI 可复现，`dev/restore-course-models.mjs` 固定使用 [Pi 1.5.2 官方发布源包](https://github.com/earendil-works/pi/releases/download/v1.5.2/pi-1.5.2-source.tar.gz)，校验官方发布元数据对应的 SHA-256：
+曾验证官方 Pi 1.5.2 发布源包作为候选输入。它可通过类型检查，但早于课程基线中部分目录更新；[该次 CI](https://github.com/tri-queens-code-lab/pi-hunnu-2026/actions/runs/47069513994) 的其他工作区任务有9项模型目录测试失败，其余5项任务通过。没有删除这些测试或修改断言。
+
+最终固定输入为原课程源码工作目录保留的生成缓存，manifest 时间 `2026-11-23T08:39:15.987Z`，schema 6，43个 provider。数据值逐字节保留，打包为[小组公开的构建数据](https://github.com/tri-queens-code-lab/pi-hunnu-2026/releases/tag/course-model-data-20261123)，附来源说明；这是课程构建数据，不是上游官方软件发布。`dev/restore-course-models.mjs` 下载后校验整个包的 SHA-256：
 
 ```text
-da14b72e5d674959b64fc541e4a9241ac9fcdfa243431479119d3edb598b2231
+ef613ea45a04bcfdc6362d671adb7581b5039219ff1372084c0df689e84f762f
 ```
 
-校验通过后只提取 `packages/ai/src/providers/data` 的 JSON，并运行仓库自带数据校验。生成数据保持忽略，不提交到 Git；功能实现与既有测试断言未为此修改。随后使用 `npm run build:offline`，避免在线生成器再次替换固定输入。下载失败或校验不符立即报错，不回退到变化的在线数据。已有经校验源包时可将本地路径作为脚本参数传入。
+校验通过后只提取模型 JSON 到 `packages/ai/src/providers/data`，并运行仓库自带数据校验。生成数据保持忽略，不提交到 Git；功能实现与既有测试断言未为此修改。包内不含会话、账号配置或可执行文件，模型 header 仅为静态客户端标识。随后使用 `npm run build:offline`，避免在线生成器再次替换固定输入。下载失败或校验不符立即报错，不回退到变化的在线数据。已有经校验数据包时可将本地路径作为脚本参数传入。
 
 CI 同时从官方仓库获取与当前课程版本对应的 `v1.5.2` 标签，继续检查已发布 changelog；课程 fork 本身没有发布标签，不能取空标签或随上游最新版本漂移。
 
-2026年12月3日使用该官方快照重新验证：数据校验、`npm run check`、`npm run build:offline` 均退出0；构建11个包，CLI bundle 为84文件、约9.3 MiB。真实 CLI 的13项正常/边界/回归检查再次全部通过；`agent-session-concurrent.test.ts`、`agent-session-auto-compaction-queue.test.ts`、`extensions-discovery.test.ts`、`export-html-cjk.test.ts` 共4文件46项通过。以上为本机复验，远端 CI 的结果须以 PR 检查记录为准。
+2026年12月3日对官方候选快照验证：数据校验、`npm run check`、`npm run build:offline` 均退出0；真实 CLI 的13项检查、4文件46项相关回归测试通过，但完整 CI 仍有上述9项目录差异。恢复课程缓存后，原样复跑失败所在的 `openai-completions-tool-choice.test.ts` 与 `qwen-token-plan-models.test.ts`，2文件169项全部通过。远端完整结果须以 PR 当前检查记录为准。
+
+最终课程数据包的本机验证：匿名下载后 SHA-256 一致；空目录解包得到43个 provider 文件与 manifest；恢复脚本及数据校验退出0；`npm run check`、`npm run build:offline` 退出0（CLI bundle 84文件、约9.4 MiB）；重新构建后的真实 CLI 13项检查全部通过。本机 Node 直接下载曾遇到 `ECONNRESET`，使用同一公开原包的本地路径可恢复；未关闭证书校验或降低校验要求。

@@ -18,7 +18,7 @@
 - [x] 将需求 #1 和全部任务 #2—#5 加入同一个 public 看板，按实际进度设置状态，未提前标记 Done。
 - [x] 创建苏可[实现 PR #6](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/6) 到默认 `main`，附复现步骤、检查结果、需求和任务链接。
 - [x] 胡嘉豪实际运行用例并在实现 PR 留下[输入、结果、意见](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/6#pullrequestreview-6165545674)；苏可另复跑其12项测试通过。
-- [ ] 苏可回应评审、确认修订版 CI 后合并实现；实际状态见 PR #6。
+- [x] 苏可已回应评审，公开构建修复与复验结果；实现合并及自动检查结果见 PR #6，集成时核对其实际状态。
 - [ ] 胡嘉豪测试 PR 由谭同学复核，谭同学文档 PR 由苏可复核，各自合并后移到 Done。
 
 ## 固定与验收
