@@ -1,0 +1,434 @@
+{
+  "args": [
+    "packages/coding-agent/dist/cli.js",
+    "--mode",
+    "rpc",
+    "--offline",
+    "--no-extensions",
+    "--no-mcp",
+    "--no-skills",
+    "--no-prompt-templates",
+    "--no-context-files",
+    "--no-tools",
+    "--session",
+    "sample.jsonl",
+    "-e",
+    "packages/coding-agent/examples/extensions/session-markdown.ts"
+  ],
+  "events": [
+    {
+      "id": "modified-1",
+      "type": "response",
+      "command": "get_commands",
+      "success": true,
+      "data": {
+        "commands": [
+          {
+            "name": "export-md",
+            "description": "导出当前分支的用户与助手文本为 Markdown：/export-md [文件名.md]",
+            "source": "extension",
+            "sourceInfo": {
+              "path": "<repo>\\packages\\coding-agent\\examples\\extensions\\session-markdown.ts",
+              "source": "cli",
+              "scope": "temporary",
+              "origin": "top-level"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "modified-2",
+      "type": "response",
+      "command": "get_messages",
+      "success": true,
+      "data": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "交接给组员：请保留中文、空行和启动命令。",
+            "timestamp": 1796270400000
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "启动说明：\n\n```powershell\nnode .\\packages\\coding-agent\\dist\\cli.js\n```"
+              }
+            ],
+            "api": "openai-completions",
+            "provider": "fixture",
+            "model": "fixture",
+            "usage": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "totalTokens": 0,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0
+              }
+            },
+            "stopReason": "stop",
+            "timestamp": 1796270400000
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "请继续说明下一步。"
+              },
+              {
+                "type": "image",
+                "mimeType": "image/png",
+                "data": "IMAGE_MARKER"
+              }
+            ],
+            "timestamp": 1796270400000
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "thinking",
+                "thinking": "THINKING_MARKER"
+              },
+              {
+                "type": "toolCall",
+                "id": "call1",
+                "name": "read",
+                "arguments": {
+                  "path": "TOOL_ARGUMENT_MARKER"
+                }
+              }
+            ],
+            "api": "openai-completions",
+            "provider": "fixture",
+            "model": "fixture",
+            "usage": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "totalTokens": 0,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0
+              }
+            },
+            "stopReason": "stop",
+            "timestamp": 1796270400000
+          },
+          {
+            "role": "toolResult",
+            "toolCallId": "call1",
+            "toolName": "read",
+            "content": [
+              {
+                "type": "text",
+                "text": "TOOL_RESULT_MARKER"
+              }
+            ],
+            "isError": false,
+            "timestamp": 1796270400000
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "下一步：由另一名组员复核导出结果，再提交评审。"
+              }
+            ],
+            "api": "openai-completions",
+            "provider": "fixture",
+            "model": "fixture",
+            "usage": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "totalTokens": 0,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0
+              }
+            },
+            "stopReason": "stop",
+            "timestamp": 1796270400000
+          }
+        ]
+      }
+    },
+    {
+      "type": "extension_ui_request",
+      "id": "20843e85-d4fb-44a8-9c73-5d8cdeded655",
+      "method": "notify",
+      "message": "已导出 Markdown：交接记录.md。分享前请检查文本中的私人信息。",
+      "notifyType": "info"
+    },
+    {
+      "id": "modified-3",
+      "type": "response",
+      "command": "prompt",
+      "success": true,
+      "data": {
+        "disposition": "handled"
+      }
+    },
+    {
+      "type": "extension_ui_request",
+      "id": "ce22c67d-5a6d-4f78-8979-60fe5695d38d",
+      "method": "notify",
+      "message": "文件已存在：交接记录.md；未覆盖，请换一个文件名。",
+      "notifyType": "warning"
+    },
+    {
+      "id": "modified-4",
+      "type": "response",
+      "command": "prompt",
+      "success": true,
+      "data": {
+        "disposition": "handled"
+      }
+    },
+    {
+      "type": "extension_ui_request",
+      "id": "68869b01-782c-494f-bc7c-e122f781d1a3",
+      "method": "notify",
+      "message": "请填写当前目录内的 .md 文件名（不含路径，最长 100 字符）。",
+      "notifyType": "error"
+    },
+    {
+      "id": "modified-5",
+      "type": "response",
+      "command": "prompt",
+      "success": true,
+      "data": {
+        "disposition": "handled"
+      }
+    },
+    {
+      "type": "extension_ui_request",
+      "id": "5cf6d985-3e5f-4681-8c0e-253dc414ba44",
+      "method": "notify",
+      "message": "请填写当前目录内的 .md 文件名（不含路径，最长 100 字符）。",
+      "notifyType": "error"
+    },
+    {
+      "id": "modified-6",
+      "type": "response",
+      "command": "prompt",
+      "success": true,
+      "data": {
+        "disposition": "handled"
+      }
+    },
+    {
+      "type": "extension_ui_request",
+      "id": "bbae7767-8c10-4d66-bf34-4fecb463ec4a",
+      "method": "notify",
+      "message": "请填写当前目录内的 .md 文件名（不含路径，最长 100 字符）。",
+      "notifyType": "error"
+    },
+    {
+      "id": "modified-7",
+      "type": "response",
+      "command": "prompt",
+      "success": true,
+      "data": {
+        "disposition": "handled"
+      }
+    },
+    {
+      "type": "extension_ui_request",
+      "id": "1be7c5a8-9ea2-494e-b0b2-255a045208a8",
+      "method": "notify",
+      "message": "已导出 Markdown：含 空格.md。分享前请检查文本中的私人信息。",
+      "notifyType": "info"
+    },
+    {
+      "id": "modified-8",
+      "type": "response",
+      "command": "prompt",
+      "success": true,
+      "data": {
+        "disposition": "handled"
+      }
+    },
+    {
+      "type": "extension_ui_request",
+      "id": "66bde2ac-45f1-4df4-8329-d75afaedd326",
+      "method": "notify",
+      "message": "已导出 Markdown：pi-session-group9-markdown-demo.md。分享前请检查文本中的私人信息。",
+      "notifyType": "info"
+    },
+    {
+      "id": "modified-9",
+      "type": "response",
+      "command": "prompt",
+      "success": true,
+      "data": {
+        "disposition": "handled"
+      }
+    },
+    {
+      "id": "modified-10",
+      "type": "response",
+      "command": "get_messages",
+      "success": true,
+      "data": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "交接给组员：请保留中文、空行和启动命令。",
+            "timestamp": 1796270400000
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "启动说明：\n\n```powershell\nnode .\\packages\\coding-agent\\dist\\cli.js\n```"
+              }
+            ],
+            "api": "openai-completions",
+            "provider": "fixture",
+            "model": "fixture",
+            "usage": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "totalTokens": 0,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0
+              }
+            },
+            "stopReason": "stop",
+            "timestamp": 1796270400000
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "请继续说明下一步。"
+              },
+              {
+                "type": "image",
+                "mimeType": "image/png",
+                "data": "IMAGE_MARKER"
+              }
+            ],
+            "timestamp": 1796270400000
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "thinking",
+                "thinking": "THINKING_MARKER"
+              },
+              {
+                "type": "toolCall",
+                "id": "call1",
+                "name": "read",
+                "arguments": {
+                  "path": "TOOL_ARGUMENT_MARKER"
+                }
+              }
+            ],
+            "api": "openai-completions",
+            "provider": "fixture",
+            "model": "fixture",
+            "usage": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "totalTokens": 0,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0
+              }
+            },
+            "stopReason": "stop",
+            "timestamp": 1796270400000
+          },
+          {
+            "role": "toolResult",
+            "toolCallId": "call1",
+            "toolName": "read",
+            "content": [
+              {
+                "type": "text",
+                "text": "TOOL_RESULT_MARKER"
+              }
+            ],
+            "isError": false,
+            "timestamp": 1796270400000
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "下一步：由另一名组员复核导出结果，再提交评审。"
+              }
+            ],
+            "api": "openai-completions",
+            "provider": "fixture",
+            "model": "fixture",
+            "usage": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "totalTokens": 0,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0
+              }
+            },
+            "stopReason": "stop",
+            "timestamp": 1796270400000
+          }
+        ]
+      }
+    },
+    {
+      "id": "modified-11",
+      "type": "response",
+      "command": "export_html",
+      "success": true,
+      "data": {
+        "path": "<run>\\modified\\regression.html"
+      }
+    }
+  ],
+  "stderr": "",
+  "exitCode": 0
+}

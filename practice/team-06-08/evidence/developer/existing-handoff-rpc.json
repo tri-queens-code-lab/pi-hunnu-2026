@@ -1,0 +1,59 @@
+{
+  "args": [
+    "packages/coding-agent/dist/cli.js",
+    "--mode",
+    "rpc",
+    "--offline",
+    "--no-extensions",
+    "--no-mcp",
+    "--no-skills",
+    "--no-prompt-templates",
+    "--no-context-files",
+    "--no-tools",
+    "--session",
+    "sample.jsonl",
+    "-e",
+    "<repo>\\packages\\coding-agent\\examples\\extensions\\handoff.ts"
+  ],
+  "events": [
+    {
+      "id": "existing-handoff-1",
+      "type": "response",
+      "command": "get_commands",
+      "success": true,
+      "data": {
+        "commands": [
+          {
+            "name": "handoff",
+            "description": "Transfer context to a new focused session",
+            "source": "extension",
+            "sourceInfo": {
+              "path": "<repo>\\packages\\coding-agent\\examples\\extensions\\handoff.ts",
+              "source": "cli",
+              "scope": "temporary",
+              "origin": "top-level"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "extension_ui_request",
+      "id": "0598f490-5f26-486d-b515-51a1702e73b7",
+      "method": "notify",
+      "message": "handoff requires interactive mode",
+      "notifyType": "error"
+    },
+    {
+      "id": "existing-handoff-2",
+      "type": "response",
+      "command": "prompt",
+      "success": true,
+      "data": {
+        "disposition": "handled"
+      }
+    }
+  ],
+  "stderr": "",
+  "exitCode": 0
+}
