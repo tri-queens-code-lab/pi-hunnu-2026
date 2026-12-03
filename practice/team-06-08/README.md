@@ -15,7 +15,18 @@
 
 苏可的需求分析、功能代码、开发自测和离线源码构建已完成。实现保持在 `feature/session-markdown-suke`，待另一组员实际评审后合并。胡嘉豪的测试、谭同学的运行文档与固定版本复验是独立任务，尚待本人完成。
 
-需求 Issue、任务 Issue、Project、PR 的真实链接将在对应记录建立后补入本页。实践07的组员贡献与实践08的最终验收仍待完成，当前阶段为实现待评审。
+小组仓库为 public，以下需求、任务、实现分支与 PR 可供老师公开检查。实践07的组员贡献与实践08的最终验收仍待完成，当前阶段为实现待评审。
+
+| 记录 | 负责人 | 链接与状态 |
+| --- | --- | --- |
+| 实践06需求 | 苏可 | [需求 Issue #1](https://github.com/tri-queens-code-lab/pi-hunnu-2026/issues/1)，保持打开等待最终验收 |
+| 需求与功能实现 | 苏可 | [任务 #2](https://github.com/tri-queens-code-lab/pi-hunnu-2026/issues/2)，[实现 PR #6](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/6) 为 Draft，等待组员实测与评审 |
+| 集成与统一提交 | 苏可 | [任务 #3](https://github.com/tri-queens-code-lab/pi-hunnu-2026/issues/3)，等待其他任务完成 |
+| 独立测试与交叉评审 | HNNU-OD | [任务 #4](https://github.com/tri-queens-code-lab/pi-hunnu-2026/issues/4)，已指派本人 |
+| 运行文档与新目录复验 | ttt587 | [任务 #5](https://github.com/tri-queens-code-lab/pi-hunnu-2026/issues/5)，已指派本人 |
+| Organization Project Board | 苏可 | 待建立 public 看板并加入以上记录；当前登录缺少 Projects 权限 |
+
+默认分支已统一为课堂源码 `main`，原 `course-main` 保留。实现尚未合并，完整交付版本需等独立评审、测试与文档合并后再固定。
 
 ## 开发者启动说明
 

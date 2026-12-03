@@ -63,4 +63,4 @@
 
 ## 项目记录
 
-实践06的需求 Issue、实践07的任务 Issue、看板与 PR 都归属同一个小组仓库。当前代码及材料先在实现分支提交；线上记录创建成功后，将真实链接补入 [项目入口](README.md)，不使用示例编号代替实际记录。
+实践06需求为 [Issue #1](https://github.com/tri-queens-code-lab/pi-hunnu-2026/issues/1)，实现为 [PR #6](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/6)。需求与四条指派给各自负责人的任务都在同一 public 小组仓库，完整链接见[项目入口](README.md)。Organization Projects 看板仍待建立并加入这些真实记录。

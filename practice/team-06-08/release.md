@@ -11,11 +11,12 @@
 
 ## 集成前
 
-- [ ] 把现有课程分支 `main` 设为默认分支，保留 `course-main`。
-- [ ] 在小组仓库创建实践06需求 Issue，附 `requirements.md` 的真实链接。
-- [ ] 在 Organization Projects 建 Board，状态为 Todo、In progress、In review、Done。
-- [ ] 创建苏可开发、苏可集成、胡嘉豪测试、谭同学文档验收四条任务 Issue，各自指定 Assignee 并加入看板。
-- [ ] 创建苏可实现 PR 到默认 `main`，附复现步骤、检查结果、需求和任务链接。
+- [x] 把现有课程分支 `main` 设为默认分支，保留 `course-main`。
+- [x] 在 public 小组仓库创建实践06[需求 Issue #1](https://github.com/tri-queens-code-lab/pi-hunnu-2026/issues/1)，附需求文档链接。
+- [ ] 在 Organization Projects 建 public Board，状态为 Todo、In progress、In review、Done。
+- [x] 创建苏可开发 #2、苏可集成 #3、胡嘉豪测试 #4、谭同学文档验收 #5，各自指定 Assignee。
+- [ ] 将需求和全部任务加入同一个 public 看板。
+- [x] 创建苏可[实现 PR #6](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/6) 到默认 `main`，附复现步骤、检查结果、需求和任务链接。当前为 Draft，未合并。
 - [ ] 胡嘉豪实际运行用例并在实现 PR 留下输入、结果、意见；苏可回应后再合并。
 - [ ] 胡嘉豪测试 PR 由谭同学复核，谭同学文档 PR 由苏可复核，各自合并后移到 Done。
 
