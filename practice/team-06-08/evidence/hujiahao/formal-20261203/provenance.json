@@ -1,0 +1,21 @@
+{
+  "tested_implementation_sha": "98b51d017ff52d8eda2c50070f38e28a530dbc9e",
+  "test_source_from_preparation_sha": "34caf4a96a6e69f2bd1af89eab84f205181e7e5a",
+  "formal_branch": "test/session-markdown-hujiahao",
+  "recorded_at": "2026-12-03T17:19:31.721919+08:00",
+  "node": "v24.15.0",
+  "npm": "11.12.1",
+  "vitest": "4.1.12",
+  "test_worktree_sha256": "203dbe4322a3ee3c5d59d7347fd97238c39371ccc6b41419cb23a03d647d10c9",
+  "course_models_sha256": "e69c0beaa766ac2e46d4f36752e590fd29f2a36911293d7569645064b085075c",
+  "unit_tests_passed": 12,
+  "unit_tests_failed": 0,
+  "cli_checks_passed": 13,
+  "cli_checks_failed": 0,
+  "build_exit_code": 0,
+  "check_exit_code": 0,
+  "full_test_entry_exit_code": 1,
+  "script_tests_passed": 64,
+  "script_tests_failed": 2,
+  "production_source_changed": false
+}
