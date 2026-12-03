@@ -1,0 +1,38 @@
+{
+  "args": [
+    "packages/coding-agent/dist/cli.js",
+    "--mode",
+    "rpc",
+    "--offline",
+    "--no-extensions",
+    "--no-mcp",
+    "--no-skills",
+    "--no-prompt-templates",
+    "--no-context-files",
+    "--no-tools",
+    "--session",
+    "sample.jsonl"
+  ],
+  "events": [
+    {
+      "id": "baseline-1",
+      "type": "response",
+      "command": "get_commands",
+      "success": true,
+      "data": {
+        "commands": []
+      }
+    },
+    {
+      "id": "baseline-2",
+      "type": "response",
+      "command": "export_html",
+      "success": true,
+      "data": {
+        "path": "<run>\\baseline\\baseline.md"
+      }
+    }
+  ],
+  "stderr": "",
+  "exitCode": 0
+}

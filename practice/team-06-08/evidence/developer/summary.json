@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-03",
+  "baseline": "c3cc91632d0a1950fb122605b190233f2aa0006e",
+  "method": "Controlled synthetic session through the real course CLI RPC, no model request",
+  "checks": [
+    {
+      "name": "B01 原版命令核对",
+      "result": "PASS",
+      "detail": "原版 get_commands 中没有 export-md"
+    },
+    {
+      "name": "B02 原版等价能力实测",
+      "result": "PASS",
+      "detail": "export_html 输出路径即使为 .md，内容仍为 HTML"
+    },
+    {
+      "name": "B03 原有 handoff 试用",
+      "result": "PASS",
+      "detail": "实际加载原版 handoff，RPC 调用返回 requires interactive mode；源码流程为 TUI 模型生成新会话提示"
+    },
+    {
+      "name": "N01 真实 CLI 加载",
+      "result": "PASS",
+      "detail": "课程版 CLI 的扩展加载器注册 export-md"
+    },
+    {
+      "name": "N02 正常导出",
+      "result": "PASS",
+      "detail": "4 条用户/助手文本，中文、顺序、空行和代码块保持"
+    },
+    {
+      "name": "N03 范围隔离",
+      "result": "PASS",
+      "detail": "未导出其他分支、思考、图片、工具参数和工具结果"
+    },
+    {
+      "name": "E01 文件已存在",
+      "result": "PASS",
+      "detail": "重复导出提示未覆盖，文件 SHA-256 不变"
+    },
+    {
+      "name": "E02 非法目标",
+      "result": "PASS",
+      "detail": "拒绝父目录路径、非 .md 后缀和 Windows 保留文件名"
+    },
+    {
+      "name": "E03 空格文件名",
+      "result": "PASS",
+      "detail": "带引号的中文空格文件名可正常导出"
+    },
+    {
+      "name": "E04 默认文件名",
+      "result": "PASS",
+      "detail": "不填参数时使用会话 ID 生成 .md 文件名"
+    },
+    {
+      "name": "R01 会话与模型回归",
+      "result": "PASS",
+      "detail": "导出前后消息相同，未启动模型或工具调用"
+    },
+    {
+      "name": "R02 原有 HTML 导出",
+      "result": "PASS",
+      "detail": "加载新扩展后，内置 export_html 仍成功生成 HTML"
+    },
+    {
+      "name": "E05 空会话",
+      "result": "PASS",
+      "detail": "显示没有可导出文本，未创建文件"
+    }
+  ]
+}
