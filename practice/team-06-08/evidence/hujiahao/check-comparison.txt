@@ -1,0 +1,206 @@
+根目录检查命令: npm.cmd run check
+两次运行使用相同的 Windows、Node v24.15.0、npm 11.12.1、项目依赖和离线模型目录。
+
+实现提交（含独立测试的工作目录）: 3fb99f14863bdad30e7e2ce115d549bcb25a8287
+退出码: 1，TypeScript 诊断条数: 37
+诊断正文 SHA-256: 616b37ce4bf4b1aeed0929efdedfcba00bf6535117109b15d4a1900d14e14d40
+
+main 基线（未加入独立测试）: c3cc91632d0a1950fb122605b190233f2aa0006e
+退出码: 1，TypeScript 诊断条数: 37
+诊断正文 SHA-256: 616b37ce4bf4b1aeed0929efdedfcba00bf6535117109b15d4a1900d14e14d40
+
+两次诊断正文逐行相同，以下保留一份原始诊断。SHA-256 按诊断正文以 LF 换行、UTF-8 编码计算，结尾不额外附加换行。
+
+packages/ai/test/abort.test.ts(169,35): error TS2345: Argument of type '"devstral-medium-latest"' is not assignable to parameter of type '"codestral-2508" | "codestral-latest" | "deepseek-v4-1-flash-1017" | "glm-5-2" | "magistral-medium-latest" | "ministral-14b-2512" | "ministral-14b-latest" | "ministral-3b-2512" | ... 15 more ... | "zai-glm-5-3-flash"'.
+packages/ai/test/cache-retention.test.ts(515,4): error TS7053: Element implicitly has an 'any' type because expression of type '"kimi-k2.5"' can't be used to index type 'ChatModelCatalog<{ "anthropic-messages": { "chat:claude-fable-5": { id: string; name: string; api: string; provider: string; baseUrl: string; reasoning: boolean; input: string[]; cost: { input: number; output: number; cacheRead: number; cacheWrite: number; }; ... 5 more ...; type: string; }; ... 16 more ...; "chat:q...'.
+  Property 'kimi-k2.5' does not exist on type 'ChatModelCatalog<{ "anthropic-messages": { "chat:claude-fable-5": { id: string; name: string; api: string; provider: string; baseUrl: string; reasoning: boolean; input: string[]; cost: { input: number; output: number; cacheRead: number; cacheWrite: number; }; ... 5 more ...; type: string; }; ... 16 more ...; "chat:q...'.
+packages/ai/test/cache-retention.test.ts(516,4): error TS7053: Element implicitly has an 'any' type because expression of type '"kimi-k2.6"' can't be used to index type 'ChatModelCatalog<{ "anthropic-messages": { "chat:claude-fable-5": { id: string; name: string; api: string; provider: string; baseUrl: string; reasoning: boolean; input: string[]; cost: { input: number; output: number; cacheRead: number; cacheWrite: number; }; ... 5 more ...; type: string; }; ... 16 more ...; "chat:q...'.
+  Property 'kimi-k2.6' does not exist on type 'ChatModelCatalog<{ "anthropic-messages": { "chat:claude-fable-5": { id: string; name: string; api: string; provider: string; baseUrl: string; reasoning: boolean; input: string[]; cost: { input: number; output: number; cacheRead: number; cacheWrite: number; }; ... 5 more ...; type: string; }; ... 16 more ...; "chat:q...'.
+packages/ai/test/context-overflow.test.ts(389,38): error TS2345: Argument of type '"devstral-medium-latest"' is not assignable to parameter of type '"codestral-2508" | "codestral-latest" | "deepseek-v4-1-flash-1017" | "glm-5-2" | "magistral-medium-latest" | "ministral-14b-2512" | "ministral-14b-latest" | "ministral-3b-2512" | ... 15 more ... | "zai-glm-5-3-flash"'.
+packages/ai/test/empty.test.ts(310,49): error TS2345: Argument of type '"@cf/moonshotai/kimi-k2.6"' is not assignable to parameter of type '"@cf/daily-co/phonellm-mini-alpha-2" | "@cf/deepseek-ai/deepseek-v4.1-flash-1017" | "@cf/google/gemma-4-26b-a4b-it" | "@cf/ibm-granite/granite-4.0-h-micro" | "@cf/meta/llama-3.3-70b-instruct-fp8-fast" | ... 7 more ... | "@cf/zai-org/glm-5.3"'.
+packages/ai/test/empty.test.ts(330,49): error TS2345: Argument of type '"workers-ai/@cf/moonshotai/kimi-k2.6"' is not assignable to parameter of type '"claude-fable-5" | "claude-fable-5-1" | "claude-fable-5-2" | "claude-haiku-4-5" | "claude-haiku-5-5" | "claude-opus-4-5" | "claude-opus-4-6" | "claude-opus-4-7" | "claude-opus-4-8" | ... 46 more ... | "workers-ai/@cf/zai-org/glm-5.3"'.
+packages/ai/test/empty.test.ts(431,35): error TS2345: Argument of type '"devstral-medium-latest"' is not assignable to parameter of type '"codestral-2508" | "codestral-latest" | "deepseek-v4-1-flash-1017" | "glm-5-2" | "magistral-medium-latest" | "ministral-14b-2512" | "ministral-14b-latest" | "ministral-3b-2512" | ... 15 more ... | "zai-glm-5-3-flash"'.
+packages/ai/test/github-copilot-anthropic.test.ts(60,44): error TS2345: Argument of type '"claude-opus-5"' is not assignable to parameter of type '"claude-fable-5" | "claude-fable-5.1" | "claude-fable-5.2" | "claude-haiku-4.5" | "claude-haiku-5.5" | "claude-opus-4.8" | "claude-opus-5.5" | "claude-sonnet-4.6" | "claude-sonnet-5" | ... 23 more ... | "mai-code-2-flash"'.
+packages/ai/test/image-tool-result.test.ts(290,35): error TS2345: Argument of type '"pixtral-12b"' is not assignable to parameter of type '"codestral-2508" | "codestral-latest" | "deepseek-v4-1-flash-1017" | "glm-5-2" | "magistral-medium-latest" | "ministral-14b-2512" | "ministral-14b-latest" | "ministral-3b-2512" | ... 15 more ... | "zai-glm-5-3-flash"'.
+packages/ai/test/mistral-raw-stop-reason.test.ts(7,35): error TS2345: Argument of type '"devstral-medium-latest"' is not assignable to parameter of type '"codestral-2508" | "codestral-latest" | "deepseek-v4-1-flash-1017" | "glm-5-2" | "magistral-medium-latest" | "ministral-14b-2512" | "ministral-14b-latest" | "ministral-3b-2512" | ... 15 more ... | "zai-glm-5-3-flash"'.
+packages/ai/test/mistral-tool-schema.test.ts(20,27): error TS2345: Argument of type '"devstral-medium-latest"' is not assignable to parameter of type '"codestral-2508" | "codestral-latest" | "deepseek-v4-1-flash-1017" | "glm-5-2" | "magistral-medium-latest" | "ministral-14b-2512" | "ministral-14b-latest" | "ministral-3b-2512" | ... 15 more ... | "zai-glm-5-3-flash"'.
+packages/ai/test/openai-completions-empty-tools.test.ts(168,51): error TS2345: Argument of type '"workers-ai/@cf/moonshotai/kimi-k2.6"' is not assignable to parameter of type '"claude-fable-5" | "claude-fable-5-1" | "claude-fable-5-2" | "claude-haiku-4-5" | "claude-haiku-5-5" | "claude-opus-4-5" | "claude-opus-4-6" | "claude-opus-4-7" | "claude-opus-4-8" | ... 46 more ... | "workers-ai/@cf/zai-org/glm-5.3"'.
+packages/ai/test/openai-completions-empty-tools.test.ts(205,51): error TS2345: Argument of type '"workers-ai/@cf/moonshotai/kimi-k2.6"' is not assignable to parameter of type '"claude-fable-5" | "claude-fable-5-1" | "claude-fable-5-2" | "claude-haiku-4-5" | "claude-haiku-5-5" | "claude-opus-4-5" | "claude-opus-4-6" | "claude-opus-4-7" | "claude-opus-4-8" | ... 46 more ... | "workers-ai/@cf/zai-org/glm-5.3"'.
+packages/ai/test/openai-completions-empty-tools.test.ts(238,58): error TS2345: Argument of type '"workers-ai/@cf/moonshotai/kimi-k2.6"' is not assignable to parameter of type '"claude-fable-5" | "claude-fable-5-1" | "claude-fable-5-2" | "claude-haiku-4-5" | "claude-haiku-5-5" | "claude-opus-4-5" | "claude-opus-4-6" | "claude-opus-4-7" | "claude-opus-4-8" | ... 46 more ... | "workers-ai/@cf/zai-org/glm-5.3"'.
+packages/ai/test/openai-completions-tool-choice.test.ts(1437,38): error TS2345: Argument of type '"kimi-k2.6"' is not assignable to parameter of type '"beam-free" | "big-pickle" | "claude-fable-5" | "claude-fable-5-1" | "claude-fable-5-2" | "claude-haiku-4-5" | "claude-haiku-5-5" | "claude-opus-4-5" | "claude-opus-4-6" | ... 73 more ... | "tidepool-alpha-free"'.
+packages/ai/test/openai-completions-tool-choice.test.ts(1459,38): error TS2345: Argument of type '"kimi-k2.6"' is not assignable to parameter of type '"beam-free" | "big-pickle" | "claude-fable-5" | "claude-fable-5-1" | "claude-fable-5-2" | "claude-haiku-4-5" | "claude-haiku-5-5" | "claude-opus-4-5" | "claude-opus-4-6" | ... 73 more ... | "tidepool-alpha-free"'.
+packages/ai/test/openai-completions-tool-choice.test.ts(1530,76): error TS2345: Argument of type '"kimi-k2.6"' is not assignable to parameter of type '"beam-free" | "big-pickle" | "claude-fable-5" | "claude-fable-5-1" | "claude-fable-5-2" | "claude-haiku-4-5" | "claude-haiku-5-5" | "claude-opus-4-5" | "claude-opus-4-6" | ... 73 more ... | "tidepool-alpha-free"'.
+packages/ai/test/openai-completions-tool-choice.test.ts(1534,25): error TS2339: Property 'maxTokensField' does not exist on type 'AnthropicMessagesCompat | OpenAICompletionsCompat | OpenAIResponsesCompat'.
+  Property 'maxTokensField' does not exist on type 'AnthropicMessagesCompat'.
+packages/ai/test/responseid.test.ts(91,35): error TS2345: Argument of type '"devstral-medium-latest"' is not assignable to parameter of type '"codestral-2508" | "codestral-latest" | "deepseek-v4-1-flash-1017" | "glm-5-2" | "magistral-medium-latest" | "ministral-14b-2512" | "ministral-14b-latest" | "ministral-3b-2512" | ... 15 more ... | "zai-glm-5-3-flash"'.
+packages/ai/test/stream.test.ts(618,50): error TS2345: Argument of type '"@cf/moonshotai/kimi-k2.6"' is not assignable to parameter of type '"@cf/daily-co/phonellm-mini-alpha-2" | "@cf/deepseek-ai/deepseek-v4.1-flash-1017" | "@cf/google/gemma-4-26b-a4b-it" | "@cf/ibm-granite/granite-4.0-h-micro" | "@cf/meta/llama-3.3-70b-instruct-fp8-fast" | ... 7 more ... | "@cf/zai-org/glm-5.3"'.
+packages/ai/test/stream.test.ts(645,50): error TS2345: Argument of type '"workers-ai/@cf/moonshotai/kimi-k2.6"' is not assignable to parameter of type '"claude-fable-5" | "claude-fable-5-1" | "claude-fable-5-2" | "claude-haiku-4-5" | "claude-haiku-5-5" | "claude-opus-4-5" | "claude-opus-4-6" | "claude-opus-4-7" | "claude-opus-4-8" | ... 46 more ... | "workers-ai/@cf/zai-org/glm-5.3"'.
+packages/ai/test/stream.test.ts(974,35): error TS2345: Argument of type '"devstral-medium-latest"' is not assignable to parameter of type '"codestral-2508" | "codestral-latest" | "deepseek-v4-1-flash-1017" | "glm-5-2" | "magistral-medium-latest" | "ministral-14b-2512" | "ministral-14b-latest" | "ministral-3b-2512" | ... 15 more ... | "zai-glm-5-3-flash"'.
+packages/ai/test/stream.test.ts(1000,35): error TS2345: Argument of type '"pixtral-12b"' is not assignable to parameter of type '"codestral-2508" | "codestral-latest" | "deepseek-v4-1-flash-1017" | "glm-5-2" | "magistral-medium-latest" | "ministral-14b-2512" | "ministral-14b-latest" | "ministral-3b-2512" | ... 15 more ... | "zai-glm-5-3-flash"'.
+packages/ai/test/together-models.test.ts(46,39): error TS2345: Argument of type '"openai/gpt-oss-120b"' is not assignable to parameter of type '"MiniMaxAI/MiniMax-M3.1-Flash" | "Prism-ML/Ternary-Bonsai-27B" | "Qwen/Qwen3.5-9B" | "Qwen/Qwen3.6-Plus" | "Qwen/Qwen3.7-Max" | "Qwen/Qwen3.7-Plus" | "Qwen/Qwen3.8-Flash" | ... 16 more ... | "zai-org/GLM-5.3-Flash"'.
+packages/ai/test/together-models.test.ts(61,43): error TS2345: Argument of type '"deepseek-ai/DeepSeek-V4-Pro-0813"' is not assignable to parameter of type '"MiniMaxAI/MiniMax-M3.1-Flash" | "Prism-ML/Ternary-Bonsai-27B" | "Qwen/Qwen3.5-9B" | "Qwen/Qwen3.6-Plus" | "Qwen/Qwen3.7-Max" | "Qwen/Qwen3.7-Plus" | "Qwen/Qwen3.8-Flash" | ... 16 more ... | "zai-org/GLM-5.3-Flash"'.
+packages/ai/test/tokens.test.ts(165,49): error TS2345: Argument of type '"@cf/moonshotai/kimi-k2.6"' is not assignable to parameter of type '"@cf/daily-co/phonellm-mini-alpha-2" | "@cf/deepseek-ai/deepseek-v4.1-flash-1017" | "@cf/google/gemma-4-26b-a4b-it" | "@cf/ibm-granite/granite-4.0-h-micro" | "@cf/meta/llama-3.3-70b-instruct-fp8-fast" | ... 7 more ... | "@cf/zai-org/glm-5.3"'.
+packages/ai/test/tokens.test.ts(173,49): error TS2345: Argument of type '"workers-ai/@cf/moonshotai/kimi-k2.6"' is not assignable to parameter of type '"claude-fable-5" | "claude-fable-5-1" | "claude-fable-5-2" | "claude-haiku-4-5" | "claude-haiku-5-5" | "claude-opus-4-5" | "claude-opus-4-6" | "claude-opus-4-7" | "claude-opus-4-8" | ... 46 more ... | "workers-ai/@cf/zai-org/glm-5.3"'.
+packages/ai/test/tokens.test.ts(213,35): error TS2345: Argument of type '"devstral-medium-latest"' is not assignable to parameter of type '"codestral-2508" | "codestral-latest" | "deepseek-v4-1-flash-1017" | "glm-5-2" | "magistral-medium-latest" | "ministral-14b-2512" | "ministral-14b-latest" | "ministral-3b-2512" | ... 15 more ... | "zai-glm-5-3-flash"'.
+packages/ai/test/tool-call-without-result.test.ts(170,51): error TS2345: Argument of type '"@cf/moonshotai/kimi-k2.6"' is not assignable to parameter of type '"@cf/daily-co/phonellm-mini-alpha-2" | "@cf/deepseek-ai/deepseek-v4.1-flash-1017" | "@cf/google/gemma-4-26b-a4b-it" | "@cf/ibm-granite/granite-4.0-h-micro" | "@cf/meta/llama-3.3-70b-instruct-fp8-fast" | ... 7 more ... | "@cf/zai-org/glm-5.3"'.
+packages/ai/test/tool-call-without-result.test.ts(178,51): error TS2345: Argument of type '"workers-ai/@cf/moonshotai/kimi-k2.6"' is not assignable to parameter of type '"claude-fable-5" | "claude-fable-5-1" | "claude-fable-5-2" | "claude-haiku-4-5" | "claude-haiku-5-5" | "claude-opus-4-5" | "claude-opus-4-6" | "claude-opus-4-7" | "claude-opus-4-8" | ... 46 more ... | "workers-ai/@cf/zai-org/glm-5.3"'.
+packages/ai/test/tool-call-without-result.test.ts(218,37): error TS2345: Argument of type '"devstral-medium-latest"' is not assignable to parameter of type '"codestral-2508" | "codestral-latest" | "deepseek-v4-1-flash-1017" | "glm-5-2" | "magistral-medium-latest" | "ministral-14b-2512" | "ministral-14b-latest" | "ministral-3b-2512" | ... 15 more ... | "zai-glm-5-3-flash"'.
+packages/ai/test/total-tokens.test.ts(316,51): error TS2345: Argument of type '"@cf/moonshotai/kimi-k2.6"' is not assignable to parameter of type '"@cf/daily-co/phonellm-mini-alpha-2" | "@cf/deepseek-ai/deepseek-v4.1-flash-1017" | "@cf/google/gemma-4-26b-a4b-it" | "@cf/ibm-granite/granite-4.0-h-micro" | "@cf/meta/llama-3.3-70b-instruct-fp8-fast" | ... 7 more ... | "@cf/zai-org/glm-5.3"'.
+packages/ai/test/total-tokens.test.ts(341,51): error TS2345: Argument of type '"workers-ai/@cf/moonshotai/kimi-k2.6"' is not assignable to parameter of type '"claude-fable-5" | "claude-fable-5-1" | "claude-fable-5-2" | "claude-haiku-4-5" | "claude-haiku-5-5" | "claude-opus-4-5" | "claude-opus-4-6" | "claude-opus-4-7" | "claude-opus-4-8" | ... 46 more ... | "workers-ai/@cf/zai-org/glm-5.3"'.
+packages/ai/test/total-tokens.test.ts(448,37): error TS2345: Argument of type '"devstral-medium-latest"' is not assignable to parameter of type '"codestral-2508" | "codestral-latest" | "deepseek-v4-1-flash-1017" | "glm-5-2" | "magistral-medium-latest" | "ministral-14b-2512" | "ministral-14b-latest" | "ministral-3b-2512" | ... 15 more ... | "zai-glm-5-3-flash"'.
+packages/ai/test/unicode-surrogate.test.ts(501,49): error TS2345: Argument of type '"@cf/moonshotai/kimi-k2.6"' is not assignable to parameter of type '"@cf/daily-co/phonellm-mini-alpha-2" | "@cf/deepseek-ai/deepseek-v4.1-flash-1017" | "@cf/google/gemma-4-26b-a4b-it" | "@cf/ibm-granite/granite-4.0-h-micro" | "@cf/meta/llama-3.3-70b-instruct-fp8-fast" | ... 7 more ... | "@cf/zai-org/glm-5.3"'.
+packages/ai/test/unicode-surrogate.test.ts(517,49): error TS2345: Argument of type '"workers-ai/@cf/moonshotai/kimi-k2.6"' is not assignable to parameter of type '"claude-fable-5" | "claude-fable-5-1" | "claude-fable-5-2" | "claude-haiku-4-5" | "claude-haiku-5-5" | "claude-opus-4-5" | "claude-opus-4-6" | "claude-opus-4-7" | "claude-opus-4-8" | ... 46 more ... | "workers-ai/@cf/zai-org/glm-5.3"'.
+packages/ai/test/unicode-surrogate.test.ts(599,35): error TS2345: Argument of type '"devstral-medium-latest"' is not assignable to parameter of type '"codestral-2508" | "codestral-latest" | "deepseek-v4-1-flash-1017" | "glm-5-2" | "magistral-medium-latest" | "ministral-14b-2512" | "ministral-14b-latest" | "ministral-3b-2512" | ... 15 more ... | "zai-glm-5-3-flash"'.
+
+
+=== 实现合并后：固定模型数据、离线构建与完整检查 ===
+起始 main 提交: cc653bf6195cb9ae02c5a75bf4e0525ef3cc6496
+环境: Windows PowerShell，Node v24.15.0，npm 11.12.1
+运行目录: 仓库根目录
+
+命令: node practice/team-06-08/dev/restore-course-models.mjs
+退出码: 0
+Downloading verified course model snapshot: https://github.com/tri-queens-code-lab/pi-hunnu-2026/releases/download/course-model-data-c3cc-v2/course-model-data-c3cc-v2.tar.gz
+Generated model data is valid.
+Restored course model data for Pi 1.5.2; archive SHA-256 e69c0beaa766ac2e46d4f36752e590fd29f2a36911293d7569645064b085075c
+
+命令: npm.cmd run build:offline
+退出码: 0
+npm warn Unknown project config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> pi-monorepo@0.0.3 build:offline
+> cd packages/telemetry && npm run build && cd ../schema && npm run build && cd ../chord && npm run build && cd ../tui && npm run build && cd ../codemode && npm run build && cd ../mcp && npm run build && cd ../ai && npm run build:offline && cd ../durable && npm run build && cd ../env && npm run build && cd ../agent && npm run build && cd ../coding-agent && npm run build
+
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @earendil-works/pi-telemetry@1.5.2 build
+> tsc -p tsconfig.build.json
+
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @earendil-works/pi-schema@1.5.2 build
+> tsc -p tsconfig.build.json
+
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @earendil-works/chord@1.5.2 build
+> tsc -p tsconfig.build.json
+
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @earendil-works/pi-tui@1.5.2 build
+> tsc -p tsconfig.build.json
+
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @earendil-works/pi-codemode@1.5.2 build
+> tsc -p tsconfig.build.json
+
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @earendil-works/pi-mcp@1.5.2 build
+> tsc -p tsconfig.build.json
+
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @earendil-works/pi-ai@1.5.2 build:offline
+> npm run check:model-data && tsc -p tsconfig.build.json && node ../../scripts/package-files.mjs clean dist/providers/data && node ../../scripts/package-files.mjs copy src/providers/data dist/providers
+
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @earendil-works/pi-ai@1.5.2 check:model-data
+> node scripts/check-model-data.ts
+
+Generated model data is valid.
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @earendil-works/pi-durable@1.5.2 build
+> tsc -p tsconfig.build.json
+
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @earendil-works/pi-env@1.5.2 build
+> tsc -p tsconfig.build.json
+
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @earendil-works/pi-agent-core@1.5.2 build
+> tsc -p tsconfig.build.json
+
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @earendil-works/pi-coding-agent@1.5.2 build
+> npm run build:unbundled && node ../../scripts/build-coding-agent-bundle.mjs
+
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @earendil-works/pi-coding-agent@1.5.2 build:unbundled
+> tsc -p tsconfig.build.json && node ../../scripts/package-files.mjs executable dist/cli.js dist/rpc-entry.js && npm run copy-assets
+
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @earendil-works/pi-coding-agent@1.5.2 copy-assets
+> node ../../scripts/package-files.mjs copy "src/modes/interactive/theme/*.json" dist/modes/interactive/theme && node ../../scripts/package-files.mjs copy "src/modes/interactive/assets/*.png" dist/modes/interactive/assets && node ../../scripts/package-files.mjs copy src/core/export-html/template.html src/core/export-html/template.css src/core/export-html/template.js dist/core/export-html && node ../../scripts/package-files.mjs copy "src/core/export-html/vendor/*.js" dist/core/export-html/vendor
+
+Built packages\coding-agent\dist\bundle (84 files, 9.4 MiB)
+
+命令: npm.cmd run check
+退出码: 0
+npm warn Unknown project config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> pi-monorepo@0.0.3 check
+> node scripts/biome-check.mjs --write && npm run check:pinned-deps && npm run check:runtime-deps && npm run check:ts-imports && npm run check:entry-graphs && npm run check:install-lock:coding-agent && tsc --noEmit && tsc --noEmit -p packages/coding-agent/examples/tsconfig.json && npm run check:browser-smoke
+
+Checked 2584 files in 16s. No fixes applied.
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> pi-monorepo@0.0.3 check:pinned-deps
+> node scripts/check-pinned-deps.mjs
+
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> pi-monorepo@0.0.3 check:runtime-deps
+> node scripts/check-runtime-deps.mjs
+
+Public package runtime imports have declared dependencies.
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> pi-monorepo@0.0.3 check:ts-imports
+> node scripts/check-ts-relative-imports.mjs
+
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> pi-monorepo@0.0.3 check:entry-graphs
+> node scripts/check-entry-graphs.mjs
+
+Entry point graphs are within budget.
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> pi-monorepo@0.0.3 check:install-lock:coding-agent
+> node scripts/generate-coding-agent-install-lock.mjs --check
+
+packages/coding-agent/install-lock is up to date.
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> pi-monorepo@0.0.3 check:browser-smoke
+> node scripts/check-browser-smoke.mjs
