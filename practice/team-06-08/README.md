@@ -24,7 +24,9 @@
 | 集成与统一提交 | 苏可 | [任务 #3](https://github.com/tri-queens-code-lab/pi-hunnu-2026/issues/3)，等待其他任务完成 |
 | 独立测试与交叉评审 | HNNU-OD | [任务 #4](https://github.com/tri-queens-code-lab/pi-hunnu-2026/issues/4)，已指派本人 |
 | 运行文档与新目录复验 | ttt587 | [任务 #5](https://github.com/tri-queens-code-lab/pi-hunnu-2026/issues/5)，已指派本人 |
-| Organization Project Board | 苏可 | 待建立 public 看板并加入以上记录；当前登录缺少 Projects 权限 |
+| Organization Project Board | 苏可 | [public 协作看板](https://github.com/orgs/tri-queens-code-lab/projects/1)，需求及四条任务均已加入，小组组织成员可编辑 |
+
+看板按 Todo → In Progress → In review → Done 排列。当前需求 #1 在 In Progress，苏可开发任务 #2 在 In review，集成 #3、独立测试 #4、文档复验 #5 保持 Todo；尚无任务标为 Done。
 
 默认分支已统一为课堂源码 `main`，原 `course-main` 保留。实现尚未合并，完整交付版本需等独立评审、测试与文档合并后再固定。
 

@@ -25,7 +25,7 @@
 
 需求 Issue 使用老师标题 `实践课6：Pi Agent已有功能分析与需求设计 [第9组]`。S1和S2可放入苏可的一条独立开发任务，S3另建一条集成任务；胡嘉豪、谭同学各建一条任务 Issue。每条都链接同一需求，写明交付物与验收办法，并在 Assignees 指派本人。
 
-Organization Projects 看板使用四种状态：Todo、In progress、In review、Done。需求与全部任务加入同一看板。开发提交进入 In review，不能在无人复核时直接移到 Done。
+[Organization public 看板](https://github.com/orgs/tri-queens-code-lab/projects/1) 已建立，使用四种状态：Todo、In Progress、In review、Done。需求与全部任务已加入同一看板，小组组织成员可编辑。开发提交进入 In review，不能在无人复核时直接移到 Done。
 
 仓库默认分支现已统一为课堂源码 `main`，其基线为 `c3cc91632d0a1950fb122605b190233f2aa0006e`；原 `course-main` 保留，不删除。本轮 PR 目标统一为默认 `main`，后续成员从该默认分支创建工作分支。各自任务编号为：苏可开发 #2、苏可集成 #3、胡嘉豪测试 #4、谭同学文档验收 #5，需求为 #1，实现 PR 为 #6，完整链接见[项目入口](README.md)。
 

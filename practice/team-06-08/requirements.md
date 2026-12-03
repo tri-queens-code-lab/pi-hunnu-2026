@@ -63,4 +63,4 @@
 
 ## 项目记录
 
-实践06需求为 [Issue #1](https://github.com/tri-queens-code-lab/pi-hunnu-2026/issues/1)，实现为 [PR #6](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/6)。需求与四条指派给各自负责人的任务都在同一 public 小组仓库，完整链接见[项目入口](README.md)。Organization Projects 看板仍待建立并加入这些真实记录。
+实践06需求为 [Issue #1](https://github.com/tri-queens-code-lab/pi-hunnu-2026/issues/1)，实现为 [PR #6](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/6)。需求与四条指派给各自负责人的任务都在同一 public 小组仓库，并已加入 [Organization public 看板](https://github.com/orgs/tri-queens-code-lab/projects/1)。完整链接与当前进度见[项目入口](README.md)。
