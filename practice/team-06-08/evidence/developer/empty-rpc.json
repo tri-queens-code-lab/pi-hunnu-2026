@@ -1,0 +1,38 @@
+{
+  "args": [
+    "packages/coding-agent/dist/cli.js",
+    "--mode",
+    "rpc",
+    "--offline",
+    "--no-extensions",
+    "--no-mcp",
+    "--no-skills",
+    "--no-prompt-templates",
+    "--no-context-files",
+    "--no-tools",
+    "--session",
+    "sample.jsonl",
+    "-e",
+    "packages/coding-agent/examples/extensions/session-markdown.ts"
+  ],
+  "events": [
+    {
+      "type": "extension_ui_request",
+      "id": "6956bb1b-76dc-49fa-9cf6-586ce4216e56",
+      "method": "notify",
+      "message": "当前分支没有可导出的用户或助手文本；未创建文件。",
+      "notifyType": "warning"
+    },
+    {
+      "id": "empty-1",
+      "type": "response",
+      "command": "prompt",
+      "success": true,
+      "data": {
+        "disposition": "handled"
+      }
+    }
+  ],
+  "stderr": "",
+  "exitCode": 0
+}
