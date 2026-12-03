@@ -1,0 +1,9 @@
+Tested implementation SHA: 98b51d017ff52d8eda2c50070f38e28a530dbc9e
+Date: 2026-12-03 (Asia/Shanghai)
+Working directory: repository root
+Command: node practice/team-06-08/dev/restore-course-models.mjs
+Exit code: 0
+
+Downloading verified course model snapshot: https://github.com/tri-queens-code-lab/pi-hunnu-2026/releases/download/course-model-data-c3cc-v2/course-model-data-c3cc-v2.tar.gz
+Generated model data is valid.
+Restored course model data for Pi 1.5.2; archive SHA-256 e69c0beaa766ac2e46d4f36752e590fd29f2a36911293d7569645064b085075c

@@ -1,0 +1,202 @@
+Tested implementation SHA: 98b51d017ff52d8eda2c50070f38e28a530dbc9e
+Date: 2026-12-03 (Asia/Shanghai)
+Working directory: repository root
+Command: Git Bash: bash ./test.sh
+Exit code: 1
+
+Running tests without API keys in isolated home: /tmp/pi-test.VTm6zo/home
+npm warn Unknown project config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> pi-monorepo@0.0.3 test
+> npm run test:scripts && npm run test --workspace packages --if-present
+
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> pi-monorepo@0.0.3 test:scripts
+> node --test scripts/*.test.mjs scripts/*.test.ts
+
+✔ rejects internal and external registry dependency ranges in every direct dependency section (77.49ms)
+✔ accepts exact internal and external versions, exact registry aliases, and non-registry specifiers (85.6062ms)
+✔ rejects registry alias ranges (68.9627ms)
+✔ passes when new entries are under [Unreleased] (565.713ms)
+✔ fails when an entry was added to a released section, naming the section (345.8863ms)
+✔ fails when an entry was removed from a released section (326.977ms)
+✔ rejects undeclared imports even when the workspace package exists (331.358ms)
+✔ accepts runtime declarations, builtins, self imports, relative imports, and erased types (240.9633ms)
+✔ rejects dev-only dependencies, side-effect imports, mixed exports, and literal runtime loads (219.8187ms)
+✔ allows imported JSON assets outside the TypeScript include pattern (220.4923ms)
+✔ permits dev-only dependencies in sources excluded from the published build (215.1196ms)
+✔ rejects excluded code reachable through export * from "./experimental/server"; (184.2059ms)
+✔ rejects excluded code reachable through import type { Options } from "./experimental/server"; (193.4254ms)
+✔ ignores tests, declarations, and private packages (197.5043ms)
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+  @earendil-works/pi-coding-agent@1.0.0: 5 files, 447 bytes packed, 507 bytes unpacked
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 1 package in 774ms
+Coding-agent policy smoke tests passed (C:\Program Files\nodejs\node.exe).
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+  @earendil-works/pi-coding-agent@1.0.0: 5 files, 463 bytes packed, 543 bytes unpacked
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 1 package in 727ms
+✔ accepts a valid coding-agent package (3430.6973ms)
+✔ fails when the SDK imports an undeclared package despite a working CLI (1811.783ms)
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+  @pi-package-test/second@1.0.0: 3 files, 277 bytes packed, 226 bytes unpacked
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+  @pi-package-test/shared@1.0.0: 3 files, 316 bytes packed, 345 bytes unpacked
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+  @pi-package-test/target@1.0.0: 6 files, 473 bytes packed, 654 bytes unpacked
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+  @pi-package-test/second@1.0.0: 3 files, 277 bytes packed, 226 bytes unpacked
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+  @pi-package-test/shared@1.0.0: 3 files, 316 bytes packed, 345 bytes unpacked
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+  @pi-package-test/target@1.0.0: 6 files, 473 bytes packed, 654 bytes unpacked
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 2 packages in 713ms
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+  @pi-package-test/second@1.0.0: 3 files, 277 bytes packed, 226 bytes unpacked
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+  @pi-package-test/shared@1.0.0: 3 files, 316 bytes packed, 345 bytes unpacked
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+  @pi-package-test/target@1.0.0: 6 files, 473 bytes packed, 654 bytes unpacked
+✖ wires multiple direct packages without registry fallbacks (3993.4436ms)
+✔ installs a package as the only direct dependency (3396.0797ms)
+✔ wires and installs a pnpm consumer without registry fallbacks (3033.5046ms)
+✔ builds revision scoped storage keys (0.9927ms)
+✔ orders Pi versions with semver precedence (0.9515ms)
+✔ selects the newest catalog a Pi version supports (0.3622ms)
+✔ serves Pi user agents the catalog for their version (1.3051ms)
+✔ serves explicit and unversioned catalog requests (0.3218ms)
+✔ rejects invalid catalog request parameters (0.2199ms)
+✔ validates stored indexes and drops publication metadata (0.5657ms)
+✔ rejects missing option values before doing work (354.5689ms)
+✔ rejects an unsupported package manager before doing work (112.4225ms)
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+  @pi-package-test/shared@1.0.0: 2 files, 228 bytes packed, 119 bytes unpacked
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+  @pi-package-test/target@1.0.0: 2 files, 221 bytes packed, 113 bytes unpacked
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+  @pi-package-test/shared@1.0.0: 2 files, 230 bytes packed, 118 bytes unpacked
+npm warn Unknown env config "min-release-age-exclude". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+  @pi-package-test/target@1.0.0: 2 files, 221 bytes packed, 113 bytes unpacked
+✔ produces a verified, content-addressed artifact set (4943.0805ms)
+✔ clean removes directories and files and ignores missing paths (89.7513ms)
+✔ copy expands patterns, creates directories, and overwrites existing assets (153.3118ms)
+✔ copy accepts multiple files and preserves directory names and nested contents (74.5894ms)
+✔ copy fails when an asset pattern matches nothing (64.8385ms)
+✔ executable adds executable bits without removing existing permissions (58.4829ms)
+✔ invalid commands and missing arguments fail (279.3122ms)
+tar (child): Cannot connect to C: resolve failed
+
+gzip: stdin: unexpected end of file
+tar: Child returned status 128
+tar: Error is not recoverable: exiting now
+✖ pack points internal dependencies at the commit's builds and restores package.json (5915.404ms)
+✔ publish uploads each tarball, moves refs and prints install commands (149.0323ms)
+✔ publish leaves the summary to a newer run that already owns the ref (121.7725ms)
+✔ publish fails on a successful response that is not JSON (91.2882ms)
+✔ publish decides what a push run publishes (467.8084ms)
+✔ publish uploads nothing for push runs of other names (274.1843ms)
+✔ publish refuses push runs off main, of other commits or with failing CI (1096.1943ms)
+✔ publish prints the release's install commands (112.9791ms)
+✔ publish moves no refs when the release fails (423.1569ms)
+✔ publish still prints the release when a newer release owns latest (113.6818ms)
+✔ publishes explicit per-type and total model counts (149.3775ms)
+✔ compares stable release versions numerically (2.23ms)
+✔ does not regress an existing newer release marker (1.1593ms)
+✔ retries a lost conditional update and preserves a racing newer marker (0.3092ms)
+✔ creates a missing marker with an if-none-match condition (0.1773ms)
+✔ lists the non-private direct subfolders and ignores nested package.json files (21.3343ms)
+✔ pins published and private dependencies without touching registry aliases, generated manifests, or published lockstep (263.5578ms)
+✔ syncs to the published packages only, not to private fixtures or nested copies of a package (85.9952ms)
+✔ writes the pi-ai version constant (69.8742ms)
+✔ pins the newest typed catalog after verifying its immutable URL (42.005ms)
+✔ keeps a pin that still hydrates the checkout and has the live model groups (21.3245ms)
+✔ replaces a pin that lacks a model type of the live catalog (25.4186ms)
+✔ replaces a pin whose provider uses a different API than the live catalog (33.1088ms)
+✔ replaces a pin that no longer hydrates the checkout (25.2294ms)
+✔ refuses to pin a live catalog that cannot hydrate the checkout (19.6208ms)
+✔ keeps the old pin on discovery-http failure (11.3063ms)
+✔ keeps the old pin on discovery-revision failure (8.5809ms)
+✔ keeps the old pin on discovery-hash failure (7.8952ms)
+✔ keeps the old pin on revision-http failure (7.4249ms)
+✔ keeps the old pin on revision-hash failure (8.9632ms)
+✔ does not treat an unreachable pinned revision as stale (8.1571ms)
+ℹ tests 66
+ℹ suites 0
+ℹ pass 64
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10598.9407
+
+✖ failing tests:
+
+test at scripts\local-package-install.test.mjs:89:1
+✖ wires multiple direct packages without registry fallbacks (3993.4436ms)
+  Error: spawnSync npm ENOENT
+      at Object.spawnSync (node:internal/child_process:1143:20)
+      at spawnSync (node:child_process:911:24)
+      at execFileSync (node:child_process:954:15)
+      at TestContext.<anonymous> (file:///<repo>/scripts/local-package-install.test.mjs:102:2)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'spawnSync npm',
+    path: 'npm',
+    spawnargs: [ 'install', '--ignore-scripts', '--no-audit', '--no-fund' ],
+    error: Error: spawnSync npm ENOENT
+        at Object.spawnSync (node:internal/child_process:1143:20)
+        at spawnSync (node:child_process:911:24)
+        at execFileSync (node:child_process:954:15)
+        at TestContext.<anonymous> (file:///<repo>/scripts/local-package-install.test.mjs:102:2)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1201:25)
+        at Test.start (node:internal/test_runner/test:1096:17)
+        at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17),
+    status: null,
+    signal: null,
+    output: null,
+    pid: 0,
+    stdout: undefined,
+    stderr: undefined
+  }
+
+test at scripts\preview-packages.test.mjs:109:1
+✖ pack points internal dependencies at the commit's builds and restores package.json (5915.404ms)
+  Error: Command failed: tar -xOzf C:\Users\HAO18\AppData\Local\Temp\pi-test.VTm6zo\tmp\pi-preview-packages-test-lu5Ty3\out\scope-a-1.0.0.tgz package/package.json
+  tar (child): Cannot connect to C: resolve failed
+
+  gzip: stdin: unexpected end of file
+  tar: Child returned status 128
+  tar: Error is not recoverable: exiting now
+
+      at genericNodeError (node:internal/errors:985:15)
+      at wrappedFn (node:internal/errors:539:14)
+      at checkExecSyncError (node:child_process:925:11)
+      at execFileSync (node:child_process:961:15)
+      at TestContext.<anonymous> (file:///<repo>/scripts/preview-packages.test.mjs:125:29)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    status: 2,
+    signal: null,
+    output: [ null, '', 'tar (child): Cannot connect to C: resolve failed\n\ngzip: stdin: unexpected end of file\ntar: Child returned status 128\ntar: Error is not recoverable: exiting now\n' ],
+    pid: 60656,
+    stdout: '',
+    stderr: 'tar (child): Cannot connect to C: resolve failed\n\ngzip: stdin: unexpected end of file\ntar: Child returned status 128\ntar: Error is not recoverable: exiting now\n'
+  }
+npm notice
+npm notice New major version of npm available! 11.12.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

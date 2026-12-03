@@ -1,0 +1,14 @@
+实现分支提交: bdcc21193a505a3a1956bc69c2c0d7db01212e5b
+运行目录: packages/coding-agent
+命令: node ../../node_modules/vitest/dist/cli.js --run test/session-markdown-extension.test.ts
+退出码: 0
+原始输出（本地检出路径替换为 <repo>）:
+
+RUN  v4.1.12 <repo>/packages/coding-agent
+
+············
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  16:06:44
+   Duration  1.13s (transform 654ms, setup 0ms, import 806ms, tests 136ms, environment 0ms)
