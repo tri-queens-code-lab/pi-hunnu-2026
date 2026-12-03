@@ -41,9 +41,9 @@ npm run build:offline
 npm run check
 ```
 
-恢复脚本下载[小组公开的构建数据](https://github.com/tri-queens-code-lab/pi-hunnu-2026/releases/tag/course-model-data-20261123)，校验固定 SHA-256 后仅提取模型 JSON；不执行下载内容。数据来自原课程环境的生成缓存，来源、校验值和历史失败见[开发验证](developer-verification.md)。CI 使用相同流程，保留所有检查和测试。
+恢复脚本下载[小组公开的构建数据](https://github.com/tri-queens-code-lab/pi-hunnu-2026/releases/tag/course-model-data-c3cc-v2)，校验固定 SHA-256 后仅提取模型 JSON；不执行下载内容。42个 provider 文件来自原课程环境的生成缓存，Together 使用官方1.5.2源包中的原文件，来源、校验值和历史失败见[开发验证](developer-verification.md)。CI 使用相同流程，保留所有检查和测试。
 
-若本机 Node 下载遇到网络中断，可从上述公开页面下载 `course-model-data-20261123.tar.gz`，运行 `node practice/team-06-08/dev/restore-course-models.mjs "下载文件的完整路径"`，脚本仍会核验同一个 SHA-256；随后继续离线构建。
+若本机 Node 下载遇到网络中断，可从上述公开页面下载 `course-model-data-c3cc-v2.tar.gz`，运行 `node practice/team-06-08/dev/restore-course-models.mjs "下载文件的完整路径"`，脚本仍会核验同一个 SHA-256；随后继续离线构建。
 
 在已按实践03安装依赖并构建的课程源码根目录运行：
 

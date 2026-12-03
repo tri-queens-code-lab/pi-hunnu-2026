@@ -54,10 +54,12 @@ node practice/team-06-08/dev/verify-cli.mjs
 
 曾验证官方 Pi 1.5.2 发布源包作为候选输入。它可通过类型检查，但早于课程基线中部分目录更新；[该次 CI](https://github.com/tri-queens-code-lab/pi-hunnu-2026/actions/runs/47069513994) 的其他工作区任务有9项模型目录测试失败，其余5项任务通过。没有删除这些测试或修改断言。
 
-最终固定输入为原课程源码工作目录保留的生成缓存，manifest 时间 `2026-11-23T08:39:15.987Z`，schema 6，43个 provider。数据值逐字节保留，打包为[小组公开的构建数据](https://github.com/tri-queens-code-lab/pi-hunnu-2026/releases/tag/course-model-data-20261123)，附来源说明；这是课程构建数据，不是上游官方软件发布。`dev/restore-course-models.mjs` 下载后校验整个包的 SHA-256：
+仅使用原课程缓存时，[完整CI](https://github.com/tri-queens-code-lab/pi-hunnu-2026/actions/runs/47071575765) 又发现 Together 的 Kimi K3 输出上限后来变为1048576，与课程测试固定的131072不同；同轮 Chord 有一项异步事件测试失败（此前两轮通过），保留记录并继续复核。
+
+最终固定输入使用42个 provider 的原课程生成缓存（原 manifest 时间 `2026-11-23T08:39:15.987Z`），`together.json` 使用官方 Pi 1.5.2源包中的完整原文件。每个 provider 文件逐字节保留，由仓库自带函数重新计算组合 manifest；schema 6，43个 provider。打包为[小组公开构建数据第二版](https://github.com/tri-queens-code-lab/pi-hunnu-2026/releases/tag/course-model-data-c3cc-v2)，附两个来源及源包校验值；这是课程构建数据，不是上游官方软件发布。`dev/restore-course-models.mjs` 下载后校验整个包的 SHA-256：
 
 ```text
-ef613ea45a04bcfdc6362d671adb7581b5039219ff1372084c0df689e84f762f
+e69c0beaa766ac2e46d4f36752e590fd29f2a36911293d7569645064b085075c
 ```
 
 校验通过后只提取模型 JSON 到 `packages/ai/src/providers/data`，并运行仓库自带数据校验。生成数据保持忽略，不提交到 Git；功能实现与既有测试断言未为此修改。包内不含会话、账号配置或可执行文件，模型 header 仅为静态客户端标识。随后使用 `npm run build:offline`，避免在线生成器再次替换固定输入。下载失败或校验不符立即报错，不回退到变化的在线数据。已有经校验数据包时可将本地路径作为脚本参数传入。
@@ -66,4 +68,6 @@ CI 同时从官方仓库获取与当前课程版本对应的 `v1.5.2` 标签，�
 
 2026年12月3日对官方候选快照验证：数据校验、`npm run check`、`npm run build:offline` 均退出0；真实 CLI 的13项检查、4文件46项相关回归测试通过，但完整 CI 仍有上述9项目录差异。恢复课程缓存后，原样复跑失败所在的 `openai-completions-tool-choice.test.ts` 与 `qwen-token-plan-models.test.ts`，2文件169项全部通过。远端完整结果须以 PR 当前检查记录为准。
 
-最终课程数据包的本机验证：匿名下载后 SHA-256 一致；空目录解包得到43个 provider 文件与 manifest；恢复脚本及数据校验退出0；`npm run check`、`npm run build:offline` 退出0（CLI bundle 84文件、约9.4 MiB）；重新构建后的真实 CLI 13项检查全部通过。本机 Node 直接下载曾遇到 `ECONNRESET`，使用同一公开原包的本地路径可恢复；未关闭证书校验或降低校验要求。
+第一版课程缓存包的本机验证：匿名下载后 SHA-256 一致；空目录解包得到43个 provider 文件与 manifest；恢复脚本及数据校验退出0；`npm run check`、`npm run build:offline` 退出0；重新构建后的真实 CLI 13项检查全部通过。本机 Node 直接下载曾遇到 `ECONNRESET`，使用同一公开原包的本地路径可恢复；未关闭证书校验或降低校验要求。
+
+第二版组合输入通过数据校验与 `npm run check`（退出0）；原样运行三个发生过目录差异的测试文件（上述两个文件及 `together-models.test.ts`），共3文件172项通过。另单独复跑 Chord 的 `test/remote/consumer.test.ts`，1文件98项通过，未修改其代码或断言。最终完整CI结果见实现PR当前检查。

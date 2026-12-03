@@ -8,8 +8,8 @@ import { fileURLToPath } from "node:url";
 
 const repo = fileURLToPath(new URL("../../../", import.meta.url));
 const version = "1.5.2";
-const expectedHash = "ef613ea45a04bcfdc6362d671adb7581b5039219ff1372084c0df689e84f762f";
-const url = "https://github.com/tri-queens-code-lab/pi-hunnu-2026/releases/download/course-model-data-20261123/course-model-data-20261123.tar.gz";
+const expectedHash = "e69c0beaa766ac2e46d4f36752e590fd29f2a36911293d7569645064b085075c";
+const url = "https://github.com/tri-queens-code-lab/pi-hunnu-2026/releases/download/course-model-data-c3cc-v2/course-model-data-c3cc-v2.tar.gz";
 const packageJson = JSON.parse(await readFile(join(repo, "packages/ai/package.json"), "utf8"));
 if (packageJson.version !== version) throw new Error("Update the course snapshot pin before building another Pi version.");
 
