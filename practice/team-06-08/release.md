@@ -7,8 +7,9 @@
 - 课程基线：`c3cc91632d0a1950fb122605b190233f2aa0006e`
 - 实现分支：`feature/session-markdown-suke`
 - 实现、测试、文档集成合并点：`847023d62259b669ea2c60d24c0dec7aa683f3fb`。
-- 含交付说明的待验收完整提交：由组长在[集成任务 #3](https://github.com/tri-queens-code-lab/pi-hunnu-2026/issues/3) 的版本固定记录公布。验收人必须检出该完整 SHA，不能仅拉取最新 main。
-- 最终验收人：`ttt587`，需本人在新目录完成后署名。
+- 已通过独立验收的完整功能提交：`9fc27e732326e261e522648055aa7d23c0e095ec`，见[集成任务 #3 的固定记录](https://github.com/tri-queens-code-lab/pi-hunnu-2026/issues/3#issuecomment-7403371981)。验收人按该完整 SHA 检出，未用移动中的 main 替代。
+- 最终验收人：谭灿英 `ttt587`，2026-12-04在两个新目录完成并署名。
+- 验收材料 PR #10 头提交：`e975252b04bc888b1508f60db4a572452f71cea8`；合并提交：`e3c7ec1245c28d60a6e4f0299e86fc0c55244c4e`。材料与后续入口更新不改变上述受验功能 SHA。
 
 ## 集成前
 
@@ -22,7 +23,15 @@
 - [x] 苏可已回应评审，公开构建修复与复验结果；实现合并及自动检查结果见 PR #6，集成时核对其实际状态。
 - [x] 胡嘉豪[正式测试 PR #9](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/9) 已由谭同学[复跑12项并批准](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/9#pullrequestreview-6183897160)，胡嘉豪[回应](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/9#issuecomment-7402514467)后合入 main。
 - [x] 谭同学[文档 PR #7](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/7) 已由苏可[复核并批准](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/7#pullrequestreview-6182995253)后合入 main。
-- [ ] ttt587 完成新目录固定版本的最终验收，任务 #5、集成 #3 和需求 #1 再按真实完成情况收尾。
+- [x] ttt587 完成新目录固定版本的最终验收，苏可逐项复核报告和14张现场截图，[批准 PR #10](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/10#pullrequestreview-6186720505)后合入 main。
+- [x] [需求 #1](https://github.com/tri-queens-code-lab/pi-hunnu-2026/issues/1) 已记录结论、固定版本和验收证据，需求及四条任务均已按 completed 关闭。
+- [x] 已在登录后的 public 看板核对：Todo、In Progress、In review 均为0，Done为5。
+- [x] 三人实践07个人提交已齐全：苏可 #539、胡嘉豪 #544、谭灿英 #546。
+- [x] 苏可已统一提交[实践08小组验收 #547](https://github.com/hunnuOpenSourceSoftware2026/assignments/issues/547)，附完整版本、运行/截图、验证/评审及逐人成果链接。
+
+## 最终验收结论
+
+正常、边界、回归三类全部通过，详见[谭灿英独立验收报告](acceptance-tancanying.md)与其14张现场截图。苏可负责材料与版本复核，未冒称在谭灿英电脑上执行现场验收。12项独立自动化测试、13项真实CLI检查、真实Pi界面验收分开记录。固定功能提交的六项课程构建/测试检查成功；历史37条TypeScript诊断及可选上游发布流程失败保留原始记录，不写成全部自动化成功。
 
 ## 固定与验收
 
