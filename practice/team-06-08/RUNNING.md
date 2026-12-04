@@ -25,7 +25,7 @@ npm --version
 
 ## 2. 新目录检出固定版本
 
-选择一个没有本项目文件的新目录。不要复制其他成员的 `node_modules`、`dist`、模型数据或导出结果。
+选择一个没有本项目文件的新目录。Windows 下建议使用简短的纯英文物理路径，例如 `C:\work`；不要用 `subst` 或目录联接伪装路径。不要复制其他成员的 `node_modules`、`dist`、模型数据或导出结果。
 
 ```powershell
 Set-Location -LiteralPath 'C:\work'
@@ -220,6 +220,7 @@ $LASTEXITCODE
 | `node` 或 `npm` 找不到 | 安装 Node.js `22.19.0` 或更高版本，重新打开 PowerShell 后再检查版本 |
 | `npm ci` 报网络或证书错误 | 检查 GitHub/npm 网络、代理和系统时间；不要复制其他人的 `node_modules` 代替安装 |
 | 固定模型数据下载中断 | 从公开发布页手动下载 `course-model-data-c3cc-v2.tar.gz`，把完整路径传给恢复脚本；校验退出码为 `0` 后再构建 |
+| 构建在 `fs.cpSync` 报 `EIO` 或 TypeScript 同时识别两套根路径 | 在真正的简短纯英文目录重新检出；不要用 `subst`、目录联接或其他路径映射绕过，因为它可能让同一源码被识别成两套模块 |
 | `build:offline` 或 `npm run check` 失败 | 保留错误和紧跟命令保存的非零退出码；重新核对固定数据恢复是否成功，不用旧 `dist` 文件冒充成功 |
 | `export-md` 不在命令列表 | 确认从仓库根目录启动，`-e` 路径完整，扩展文件存在，并且启动的是本次源码构建的 `dist\cli.js` |
 | Pi 能启动但不能生成回复 | 使用 `/login` 配置合法模型访问，或仅运行无模型验证脚本；不得把凭据写入仓库或截图 |
