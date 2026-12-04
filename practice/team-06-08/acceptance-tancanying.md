@@ -13,7 +13,7 @@
 | 课程原版基线 | `c3cc91632d0a1950fb122605b190233f2aa0006e` |
 | 功能待测固定提交 | `9fc27e732326e261e522648055aa7d23c0e095ec` |
 | 固定版本记录 | [Issue #3 评论](https://github.com/tri-queens-code-lab/pi-hunnu-2026/issues/3#issuecomment-7403371981) |
-| 新增验收证据提交 | 待本人现场截图后提交并回填 |
+| 新增验收证据提交 | `0fbddb1ca5d91ae1aaefac5e95d0de925a5c128d` |
 | 验收分支 | `acceptance/session-markdown-tancanying`（从固定提交建立） |
 
 验收使用两个新建的简短英文物理目录，不复用开发目录：
