@@ -9,7 +9,7 @@
 - 准备课程基线与改版两个独立目录，使用同一个无隐私样例。
 - 提前清理演示目录中的 `交接记录.md`、`empty.md` 和 `regression.html`，避免旧文件干扰。
 - 打开需求 [Issue #1](https://github.com/tri-queens-code-lab/pi-hunnu-2026/issues/1)、任务 [Issue #5](https://github.com/tri-queens-code-lab/pi-hunnu-2026/issues/5)、实现 [PR #6](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/6) 及[第9组公开看板](https://github.com/orgs/tri-queens-code-lab/projects/1)。
-- 准备本人[文档 PR #7](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/7)、胡嘉豪[测试 PR #8](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/8)及本人评审链接；未完成的记录不提前写成“通过”。
+- 准备本人[文档 PR #7](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/7)、胡嘉豪[正式测试 PR #9](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/9)、[历史测试 PR #8](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/8)及本人对 PR #9 的[正式评审](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/9#pullrequestreview-6183897160)；未完成的记录不提前写成“通过”。
 
 ## 演示时间线
 
@@ -153,7 +153,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\交接记录.md'
 2. [第9组公开看板](https://github.com/orgs/tri-queens-code-lab/projects/1)：展示需求及四条任务从 Todo、In Progress、In review 到 Done 的真实状态。
 3. [本人任务 #5](https://github.com/tri-queens-code-lab/pi-hunnu-2026/issues/5)：展示 `RUNNING.md`、新目录验收、截图和 `DEMO.md` 的责任边界。
 4. [实现 PR #6](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/6)：展示苏可的实现和开发自测，以及胡嘉豪对实现的独立评审。
-5. [胡嘉豪测试 PR #8](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/8)：展示独立自动化测试；指出本人实际运行过的具体用例、输入、结果和评审意见。
+5. [胡嘉豪正式测试 PR #9](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/9)：展示独立自动化测试；指出本人在固定提交上实际执行的命令、12 项结果、退出码和[正式评审](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/9#pullrequestreview-6183897160)。[PR #8](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/8)仅作为测试先合入实现分支的历史记录保留。
 6. [本人文档 PR #7](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/7)：展示苏可按运行步骤复核的记录。
 7. 本人固定版本验收 PR：展示新的检出目录、固定完整 SHA、真实截图及正常、边界、回归三类结论。
 
