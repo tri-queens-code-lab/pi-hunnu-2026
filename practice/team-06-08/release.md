@@ -6,7 +6,8 @@
 
 - 课程基线：`c3cc91632d0a1950fb122605b190233f2aa0006e`
 - 实现分支：`feature/session-markdown-suke`
-- 最终交付提交：等待实现、测试、文档合并后记录完整 SHA。
+- 实现、测试、文档集成合并点：`847023d62259b669ea2c60d24c0dec7aa683f3fb`。
+- 含交付说明的待验收完整提交：由组长在[集成任务 #3](https://github.com/tri-queens-code-lab/pi-hunnu-2026/issues/3) 的版本固定记录公布。验收人必须检出该完整 SHA，不能仅拉取最新 main。
 - 最终验收人：`ttt587`，需本人在新目录完成后署名。
 
 ## 集成前
@@ -19,17 +20,21 @@
 - [x] 创建苏可[实现 PR #6](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/6) 到默认 `main`，附复现步骤、检查结果、需求和任务链接。
 - [x] 胡嘉豪实际运行用例并在实现 PR 留下[输入、结果、意见](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/6#pullrequestreview-6165545674)；苏可另复跑其12项测试通过。
 - [x] 苏可已回应评审，公开构建修复与复验结果；实现合并及自动检查结果见 PR #6，集成时核对其实际状态。
-- [ ] 胡嘉豪测试 PR 由谭同学复核，谭同学文档 PR 由苏可复核，各自合并后移到 Done。
+- [x] 胡嘉豪[正式测试 PR #9](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/9) 已由谭同学[复跑12项并批准](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/9#pullrequestreview-6183897160)，胡嘉豪[回应](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/9#issuecomment-7402514467)后合入 main。
+- [x] 谭同学[文档 PR #7](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/7) 已由苏可[复核并批准](https://github.com/tri-queens-code-lab/pi-hunnu-2026/pull/7#pullrequestreview-6182995253)后合入 main。
+- [ ] ttt587 完成新目录固定版本的最终验收，任务 #5、集成 #3 和需求 #1 再按真实完成情况收尾。
 
 ## 固定与验收
 
 ```powershell
-git switch main
-git pull --ff-only
+git fetch origin
+git switch --detach <任务3公布的完整待验收SHA>
 git rev-parse HEAD
 ```
 
-把完整提交号填入此页。谭同学在新的检出目录按合并后的 RUNNING 文档运行A1、A2、A3，记录原版与小组版实际结果、命令、运行版本和真实截图。失败项先修复，再以新的提交号重新验收。
+谭同学在新的检出目录按 [RUNNING](RUNNING.md) 运行A1正常、A2边界、A3回归，记录原版与小组版实际结果、命令、运行版本和真实截图。检查原版使用同一个模型数据包，保持比较环境一致；原版不含恢复脚本时，从已合并版使用同一固定原包恢复数据，记录方法，不能把新扩展加载到原版后当原版对照。
+
+验收记录提交 `acceptance-tancanying.md`，截图放 `evidence/tancanying/`。报告引用正式测试 PR #9；#8只作为前期历史。本人自动测试的12项与CLI的13项分开计，实际界面验收另计。失败项先回报修复，再以新的完整提交号重新验收。
 
 验收通过后，由组长在需求 Issue 留下结论、固定提交链接及验收记录链接，将需求移到 Done 并关闭。不要在成员尚未验证时关闭需求。
 
